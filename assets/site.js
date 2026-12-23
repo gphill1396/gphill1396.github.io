@@ -216,7 +216,6 @@
   window.addEventListener('beforeprint', function () { $$('details').forEach(function (d) { d.open = true; }); });
 
   if (window.console && console.log) {
-    console.log('%cHello. You read the console, so we would probably get along.', 'font:600 14px sans-serif;color:#5b3a94');
-    console.log('The contact form is at the bottom of the page.');
+    console.log('Hello. The contact form is at the bottom of the page.');
   }
 })();
