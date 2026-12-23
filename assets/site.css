@@ -131,3 +131,44 @@ footer{padding:24px 0 40px;background:var(--surface)}
 .how h3{font-size:21px;font-weight:700;margin-bottom:8px}
 .how p{color:var(--muted);font-size:16px;line-height:1.6;max-width:48ch}
 @media (max-width:700px){.how{grid-template-columns:1fr;gap:28px}}
+body{line-height:1.65}
+section{padding:72px 0}
+.sec-head{margin-bottom:40px}
+.hero-plain{padding-bottom:0}
+.hero-solo{max-width:900px}
+.hero-plain .pitch h1{font-size:clamp(36px,6vw,66px)}
+.measure{display:grid;grid-template-columns:repeat(16,1fr);align-items:end;height:16px;margin-top:64px}
+.measure i{width:1px;height:5px;background:var(--line)}
+.measure i:nth-child(4n+1){height:10px;background:var(--muted)}
+.measure i.hit{width:2px;height:16px;background:var(--accent)}
+.cases{border-top:2px solid var(--ink)}
+.cases .case{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0}
+.cases summary{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px 40px;padding:30px 0;cursor:pointer;list-style:none;align-items:start}
+.cases summary::-webkit-details-marker{display:none}
+.cases summary h3{font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.cases summary p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--muted);max-width:52ch}
+.cases summary .ctx{font-size:14px;margin-top:12px}
+.cases summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.toggle{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.toggle::after{content:"Show the full case study"}
+details[open] > summary .toggle::after{content:"Hide the details"}
+.case-body{padding:4px 0 44px}
+.case-body .lede{margin-top:0;line-height:1.65}
+.facts{gap:18px 28px;margin-top:24px}
+.case-body > .facts:first-child{margin-top:0}
+.facts a,.timeline b a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+.case-cols{gap:36px;margin-top:28px;padding-top:28px}
+.case-cols ul{gap:12px;font-size:16px;line-height:1.6}
+.case-cols p{font-size:16px;line-height:1.6}
+.timeline{gap:30px}
+.timeline p{line-height:1.6;margin-top:6px}
+.side{gap:34px}
+.chips{gap:8px}
+.how{gap:44px 56px}
+.aside{margin-top:48px;padding-top:28px;border-top:1px solid var(--line);color:var(--muted);max-width:62ch}
+.card{padding:24px;gap:12px}
+.card p{line-height:1.6}
+.card-link{font-weight:600;font-size:15.5px}
+.duo ul{gap:8px;line-height:1.6}
+.stats span{line-height:1.5}
+@media (max-width:820px){section{padding:56px 0}.cases summary{grid-template-columns:1fr;gap:16px;padding:24px 0}.case-cols{gap:28px}.measure{margin-top:44px}}
