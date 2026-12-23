@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gphill1396.github.io/sitemap.xml
+Sitemap: https://grantphillips.studio/sitemap.xml
