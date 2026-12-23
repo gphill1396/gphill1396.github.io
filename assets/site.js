@@ -94,6 +94,19 @@
     });
   });
 
+  /* Board filter: all cards, career only, or side projects only. */
+  $$('.board-tools').forEach(function (tools) {
+    var board = tools.nextElementSibling, btns = $$('button', tools);
+    var show = function (kind) {
+      $$('li[data-kind]', board).forEach(function (li) { li.hidden = kind !== 'all' && li.dataset.kind !== kind; });
+      $$('.col', board).forEach(function (col) {
+        $('h3 span', col).textContent = $$('li[data-kind]', col).filter(function (li) { return !li.hidden; }).length;
+      });
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === kind); });
+    };
+    btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.filter); }); });
+  });
+
   /* Sprint strip: marks fill in one by one, and each era points at its case study. */
   var strip = $('.strip');
   if (strip) {

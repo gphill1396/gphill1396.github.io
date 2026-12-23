@@ -269,76 +269,51 @@
       <p>Based in the Dayton, Ohio area. My career and side projects, laid out as a board.</p>
     </div>
 
-    <p class="label lane">Career</p>
-    <div class="board">
+    <div class="board-tools">
+      <div class="seg" role="group" aria-label="Filter the board">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="career" aria-pressed="false">Career</button>
+        <button type="button" data-filter="project" aria-pressed="false">Projects</button>
+      </div>
+    </div>
+    <div class="board" tabindex="0" aria-label="Career and side projects board. Scroll sideways for more columns.">
       <div class="col">
-        <h3>Done <span>3</span></h3>
+        <h3>Done <span>6</span></h3>
         <ul>
-          <li><details class="tk">
+          <li data-kind="career"><details class="tk">
             <summary><span class="key">GP-3</span><b>Systems Analyst and Product Owner</b><span class="org">BlueHalo, Jan 2019 to May 2025</span></summary>
             <div class="tk-body">
               <p><a href="https://bluehalo.com/">BlueHalo</a> (now part of AV), for the Air Force Research Lab and the Hangar 18 software factory. Also QA analyst and UI/UX designer across six products.</p>
               <p><a href="#hyperthought">HyperThought case study</a><br><a href="#hangar18">Hangar 18 case study</a></p>
             </div>
           </details></li>
-          <li><details class="tk">
+          <li data-kind="career"><details class="tk">
             <summary><span class="key">GP-2</span><b>B.S. Management Information Systems</b><span class="org">Wright State University, Dec 2018</span></summary>
             <div class="tk-body">
               <p><a href="https://www.wright.edu/">Wright State University</a>. Coursework in data and information management, data visualization, application development, and project management.</p>
             </div>
           </details></li>
-          <li><details class="tk">
+          <li data-kind="career"><details class="tk">
             <summary><span class="key">GP-1</span><b>Business Analyst</b><span class="org">Reynolds &amp; Reynolds, May 2015 to Jul 2017</span></summary>
             <div class="tk-body">
               <p><a href="https://www.reyrey.com/">Reynolds &amp; Reynolds</a>. Helped design the in-house ERP built to replace two legacy systems. My area was dealership billing: invoice tracking, payment processing, and SQL analysis.</p>
             </div>
           </details></li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3>Doing <span>WIP limit 1</span></h3>
-        <ul>
-          <li><details class="tk now" open>
-            <summary><span class="key">GP-4</span><b>Product Owner</b><span class="org">Smart Data, Jan 2026 to present</span></summary>
-            <div class="tk-body">
-              <p><a href="https://smartdata.net/">Smart Data</a>, contracted to <a href="https://www.valeris.com/">Valeris</a>, a specialty pharmacy. Data engineering team, client data feeds, three-week sprints.</p>
-              <p><a href="#valeris">Valeris case study</a></p>
-            </div>
-          </details></li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3>Up next <span>1</span></h3>
-        <ul>
-          <li><div class="tk pull">
-            <div class="tk-top"><span class="key">GP-5</span><b>Next product owner role</b><span class="org">Remote or Dayton area</span></div>
-            <div class="tk-body"><p>Looking for a team with a complex backlog and a lot of data moving through it.</p></div>
-            <a class="btn solid" href="#contact">Get in touch</a>
-          </div></li>
-        </ul>
-      </div>
-    </div>
-
-    <p class="label lane">Side projects, built on my own time</p>
-    <div class="board">
-      <div class="col">
-        <h3>Done <span>3</span></h3>
-        <ul>
-          <li><details class="tk">
+          <li data-kind="project"><details class="tk">
             <summary><span class="key">SP-5</span><b>Tapehead</b><span class="org">Music workstation for the phone, web app</span></summary>
             <div class="tk-body">
               <p>Audio and MIDI tracks, recording, file import, and clip launching, in a web app that installs to the Home Screen and works offline.</p>
               <p><a href="https://grantphillips.studio/tapehead-site/">Open Tapehead</a></p>
             </div>
           </details></li>
-          <li><details class="tk">
+          <li data-kind="project"><details class="tk">
             <summary><span class="key">SP-1</span><b>Commander Loadout Ledger</b><span class="org">Deck and game tracker, React and TypeScript</span></summary>
             <div class="tk-body">
               <p>A tracker for Magic: The Gathering Commander, built for my playgroup and run on our real game data, with loadouts and random deck suggestions.</p>
               <p><a href="https://grantphillips.studio/cll/">Open the app</a></p>
             </div>
           </details></li>
-          <li><details class="tk">
+          <li data-kind="project"><details class="tk">
             <summary><span class="key">SP-2</span><b>Pup Log</b><span class="org">Shared tracker for two dogs, web app</span></summary>
             <div class="tk-body">
               <p>Meals, walks, and house-training, logged by two people, with a Google Sheet as the database so the history is readable anywhere.</p>
@@ -348,9 +323,16 @@
         </ul>
       </div>
       <div class="col">
-        <h3>Doing <span>1</span></h3>
+        <h3>Doing <span>2</span></h3>
         <ul>
-          <li><details class="tk now" open>
+          <li data-kind="career"><details class="tk now" open>
+            <summary><span class="key">GP-4</span><b>Product Owner</b><span class="org">Smart Data, Jan 2026 to present</span></summary>
+            <div class="tk-body">
+              <p><a href="https://smartdata.net/">Smart Data</a>, contracted to <a href="https://www.valeris.com/">Valeris</a>, a specialty pharmacy. Data engineering team, client data feeds, three-week sprints.</p>
+              <p><a href="#valeris">Valeris case study</a></p>
+            </div>
+          </details></li>
+          <li data-kind="project"><details class="tk now" open>
             <summary><span class="key">SP-3</span><b>Headliners</b><span class="org">Phone game, spec-driven</span></summary>
             <div class="tk-body">
               <p>A game for short and long sessions: roguelike runs, a persistent build, a daily challenge, and an endless mode. One written spec is the source of truth for every build.</p>
@@ -360,9 +342,14 @@
         </ul>
       </div>
       <div class="col">
-        <h3>Up next <span>1</span></h3>
+        <h3>Up next <span>2</span></h3>
         <ul>
-          <li><details class="tk">
+          <li data-kind="career"><div class="tk pull">
+            <div class="tk-top"><span class="key">GP-5</span><b>Next product owner role</b><span class="org">Remote or Dayton area</span></div>
+            <div class="tk-body"><p>Looking for a team with a complex backlog and a lot of data moving through it.</p></div>
+            <a class="btn solid" href="#contact">Get in touch</a>
+          </div></li>
+          <li data-kind="project"><details class="tk">
             <summary><span class="key">SP-4</span><b>TextMix</b><span class="org">Mix live audio by sending a text</span></summary>
             <div class="tk-body">
               <p>A rules-first command parser with an LLM fallback, a phone web UI, and an audio plugin on the other end. An early build exists. The full product is my next large side project.</p>
