@@ -116,7 +116,7 @@
     Object.keys(links).forEach(function (id) { var el = doc.getElementById(id); if (el) spy.observe(el); });
   }
 
-  /* Board filter: all cards, career only, or side projects only. */
+  /* Board filter: career only (the default), side projects only, or all cards. */
   $$('.board-tools').forEach(function (tools) {
     var board = tools.nextElementSibling, btns = $$('button', tools);
     var show = function (kind) {
@@ -127,6 +127,9 @@
       btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === kind); });
     };
     btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.filter); }); });
+    /* Opens on career work. Without scripts, and in print, every card shows. */
+    show('career');
+    window.addEventListener('beforeprint', function () { show('all'); });
   });
 
   /* Sprint strip: marks fill in one by one, and each era points at its case study. */
