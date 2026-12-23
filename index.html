@@ -417,16 +417,17 @@
     </div>
     <div>
       <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="2f1dfccc-a496-4dd7-a901-0a2217dcf05b">
         <input type="hidden" name="subject" value="New message from your portfolio site">
         <input type="hidden" name="from_name" value="Portfolio contact form">
         <input class="sr" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="sr" aria-hidden="true"><label for="cf-web">Leave this box empty</label><input id="cf-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
         <div class="field"><label for="cf-email">Your email</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
         <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" maxlength="4000" required></textarea></div>
         <button class="btn solid" type="submit">Send message</button>
         <p class="form-status" role="status"></p>
       </form>
+      <noscript><p class="intro">The contact form needs JavaScript. You can message me on LinkedIn instead.</p></noscript>
       <ul class="links">
         <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/phillips-grantk" rel="me">linkedin.com/in/phillips-grantk</a></li>
         <li><span class="mono">GitHub</span><a href="https://github.com/gphill1396" rel="me">github.com/gphill1396</a></li>

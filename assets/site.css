@@ -248,7 +248,8 @@ section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
 .contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
 .contact h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.02em}
 .contact .intro{margin-top:14px;max-width:48ch;color:var(--muted)}
-.form{display:grid;gap:16px}
+.form{display:none;gap:16px}
+.js .form{display:grid}
 .field{display:grid;gap:6px}
 .field label{font-weight:600;font-size:15px}
 .field input,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}

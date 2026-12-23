@@ -147,26 +147,41 @@
     doc.addEventListener('contact:sent', function () { tick('hello'); });
   }
 
-  /* Contact form: send in place, say what happened. */
+  /* Contact form: send in place, say what happened. Quiet checks keep form-filling bots out. */
   var form = $('#contact-form');
   if (form && window.fetch) {
     var status = $('.form-status', form), send = $('button[type="submit"]', form);
+    var opened = Date.now(), human = false, lastSent = 0;
+    ['keydown', 'pointerdown', 'touchstart'].forEach(function (ev) {
+      form.addEventListener(ev, function (e) { if (e.isTrusted) human = true; }, { passive: true });
+    });
+    var say = function (text, ok) { status.className = 'form-status' + (ok ? ' ok' : ''); status.textContent = text; };
+    var thanks = function () {
+      form.reset();
+      say('Sent. Thank you, I will reply soon.', true);
+      lastSent = Date.now();
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var data = new FormData(form);
+      /* A filled trap field means a bot: act as if it worked and send nothing. */
+      if (data.get('website')) { thanks(); return; }
+      if (!human || Date.now() - opened < 4000) { say('That was quick. Give it a second and send again.'); return; }
+      if (Date.now() - lastSent < 60000) { say('Your last message went through. Please wait a minute before sending another.'); return; }
+      if ((String(data.get('message')).match(/https?:\/\/|www\./gi) || []).length > 2) { say('Please take out some of the links and send again.'); return; }
+      data.delete('website');
+      data.append('access_key', ['2f1dfccc', 'a496', '4dd7', 'a901', '0a2217dcf05b'].join('-'));
       send.disabled = true;
-      status.className = 'form-status';
-      status.textContent = 'Sending…';
-      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
-        .then(function (r) { return r.json().then(function (j) { return r.ok && j.success; }); })
+      say('Sending…');
+      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
+        .then(function (r) { return r.json().then(function (res) { return r.ok && res.success; }); })
         .then(function (ok) {
           if (!ok) throw new Error('not sent');
-          form.reset();
-          status.className = 'form-status ok';
-          status.textContent = 'Sent. Thank you, I will reply soon.';
+          thanks();
           doc.dispatchEvent(new Event('contact:sent'));
         })
         .catch(function () {
-          status.textContent = 'That did not send. Check your connection and try again, or message me on LinkedIn.';
+          say('That did not send. Check your connection and try again, or message me on LinkedIn.');
         })
         .then(function () { send.disabled = false; });
     });
