@@ -62,7 +62,14 @@
     list.parentNode.insertBefore(bar, list);
     list.classList.add('is-tabs');
     pick(0, false);
-    list.show = function (panel) { pick(panels.indexOf(panel), false); bar.scrollIntoView(); };
+    /* The switcher is sticky, so its own position is no use as a target from further down the page.
+       Aim at the top of the panel list instead, leaving room for whatever is pinned above it. */
+    list.show = function (panel) {
+      pick(panels.indexOf(panel), false);
+      var pinned = parseFloat(getComputedStyle(bar).top) || 0;
+      var y = list.getBoundingClientRect().top + window.pageYOffset - pinned - bar.offsetHeight;
+      window.scrollTo(0, Math.max(0, y));
+    };
   });
 
   /* A link to a panel inside a tab set selects it, then scrolls its switcher into view. */
