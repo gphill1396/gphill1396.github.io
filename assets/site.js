@@ -1,0 +1,207 @@
+/* Grant Phillips. Small, dependency-free enhancements. The site reads fine without this file. */
+(function () {
+  var doc = document, root = doc.documentElement;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, el) { return (el || doc).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* Light and dark: follows the system until the visitor picks one. */
+  var themeBtn = $('.theme');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      store.set('theme', root.dataset.theme);
+    });
+  }
+
+  /* Tabs: turns a list of panels into a keyboard-friendly tab set. */
+  $$('[data-tabs]').forEach(function (list, n) {
+    var panels = $$(':scope > li', list);
+    if (panels.length < 2) return;
+    var bar = doc.createElement('div');
+    bar.className = 'tablist ' + (list.dataset.kind || 'dots');
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('aria-label', list.dataset.label || 'Sections');
+    var tabs = panels.map(function (p, i) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.id = 'tab-' + n + '-' + i;
+      b.setAttribute('role', 'tab');
+      b.innerHTML = '<b></b>' + (p.dataset.sub ? '<span></span>' : '');
+      b.firstChild.textContent = p.dataset.tab;
+      if (p.dataset.sub) b.lastChild.textContent = p.dataset.sub;
+      p.id = p.id || 'panel-' + n + '-' + i;
+      p.setAttribute('role', 'tabpanel');
+      p.setAttribute('aria-labelledby', b.id);
+      b.setAttribute('aria-controls', p.id);
+      b.addEventListener('click', function () { pick(i, false); });
+      bar.appendChild(b);
+      return b;
+    });
+    function pick(i, focus) {
+      tabs.forEach(function (t, j) {
+        t.setAttribute('aria-selected', j === i);
+        t.tabIndex = j === i ? 0 : -1;
+        panels[j].hidden = j !== i;
+      });
+      if (focus) tabs[i].focus();
+    }
+    bar.addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(doc.activeElement), k = e.key;
+      if (i < 0) return;
+      var to = k === 'ArrowRight' ? i + 1 : k === 'ArrowLeft' ? i - 1 : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : null;
+      if (to === null) return;
+      e.preventDefault();
+      pick((to + tabs.length) % tabs.length, true);
+    });
+    list.parentNode.insertBefore(bar, list);
+    list.classList.add('is-tabs');
+    pick(0, false);
+    list.show = function (panel) { pick(panels.indexOf(panel), false); bar.scrollIntoView(); };
+  });
+
+  /* A link to a panel inside a tab set selects it, then scrolls its switcher into view. */
+  function go(hash) {
+    var el = hash.length > 1 && doc.getElementById(hash.slice(1));
+    var list = el && el.parentNode;
+    if (!list || !list.show) return false;
+    list.show(el);
+    return true;
+  }
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a && go(a.getAttribute('href'))) {
+      e.preventDefault();
+      history.pushState(null, '', a.getAttribute('href'));
+    }
+  });
+  window.addEventListener('hashchange', function () { go(location.hash); });
+  go(location.hash);
+
+  /* Before and after switch on the Valeris figure. */
+  $$('.ba').forEach(function (fig) {
+    var btns = $$('.seg button', fig);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        fig.dataset.state = b.dataset.set;
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      });
+    });
+  });
+
+  /* Sprint strip: marks fill in one by one, and each era points at its case study. */
+  var strip = $('.strip');
+  if (strip) {
+    $$('i', strip).forEach(function (t, i) { t.style.animationDelay = (i * 7) + 'ms'; });
+    var keys = $$('.sprints figcaption a');
+    var light = function (era) {
+      if (era) strip.dataset.on = era; else delete strip.dataset.on;
+      keys.forEach(function (k) { k.classList.toggle('on', k.dataset.era === era); });
+    };
+    var eraOf = function (el) { return el && el.tagName === 'I' ? (el.classList.contains('b') ? 'b' : 'a') : null; };
+    strip.addEventListener('pointerover', function (e) { light(eraOf(e.target)); });
+    strip.addEventListener('pointerleave', function () { light(null); });
+    strip.addEventListener('click', function (e) {
+      var era = eraOf(e.target);
+      var key = keys.filter(function (k) { return k.dataset.era === era; })[0];
+      if (key) key.click();
+    });
+    keys.forEach(function (k) {
+      k.addEventListener('pointerenter', function () { light(k.dataset.era); });
+      k.addEventListener('focus', function () { light(k.dataset.era); });
+      k.addEventListener('pointerleave', function () { light(null); });
+      k.addEventListener('blur', function () { light(null); });
+    });
+  }
+
+  /* Definition of done: a checklist that ticks itself as the visitor goes. */
+  var dod = $('.dod');
+  if (dod) {
+    var verdict = $('.verdict', dod);
+    var tick = function (name) {
+      var li = $('[data-done="' + name + '"]', dod);
+      if (!li || li.classList.contains('done')) return;
+      li.classList.add('done');
+      $('.sr', li).textContent = 'Done: ';
+      if (!$('li:not(.done)', dod)) verdict.hidden = false;
+    };
+    if ('IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { tick(en.target.dataset.marks); seen.unobserve(en.target); }
+        });
+      }, { threshold: 0.2 });
+      $$('[data-marks]').forEach(function (el) { seen.observe(el); });
+    }
+    doc.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if (!a) return;
+      if (/Resume\.pdf$/.test(a.getAttribute('href') || '')) tick('resume');
+      if (/linkedin\.com/.test(a.href)) tick('hello');
+    });
+    doc.addEventListener('contact:sent', function () { tick('hello'); });
+  }
+
+  /* Contact form: send in place, say what happened. */
+  var form = $('#contact-form');
+  if (form && window.fetch) {
+    var status = $('.form-status', form), send = $('button[type="submit"]', form);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      send.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Sending…';
+      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+        .then(function (r) { return r.json().then(function (j) { return r.ok && j.success; }); })
+        .then(function (ok) {
+          if (!ok) throw new Error('not sent');
+          form.reset();
+          status.className = 'form-status ok';
+          status.textContent = 'Sent. Thank you, I will reply soon.';
+          doc.dispatchEvent(new Event('contact:sent'));
+        })
+        .catch(function () {
+          status.textContent = 'That did not send. Check your connection and try again, or message me on LinkedIn.';
+        })
+        .then(function () { send.disabled = false; });
+    });
+  }
+
+  /* The door: a way through for the curious. */
+  $$('[data-door]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (calm || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var r = a.getBoundingClientRect();
+      var veil = doc.createElement('div');
+      veil.className = 'fall';
+      veil.style.setProperty('--x', (r.left + r.width / 2) + 'px');
+      veil.style.setProperty('--y', (r.top + r.height / 2) + 'px');
+      veil.style.background = a.dataset.door;
+      doc.body.appendChild(veil);
+      veil.getBoundingClientRect();
+      veil.classList.add('go');
+      root.classList.add('falling');
+      try { sessionStorage.setItem('through', '1'); } catch (err) {}
+      setTimeout(function () { location.href = a.href; }, 1050);
+    });
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    root.classList.remove('falling');
+    $$('.fall').forEach(function (v) { v.remove(); });
+  });
+
+  /* Closed cards on the board still print. */
+  window.addEventListener('beforeprint', function () { $$('details').forEach(function (d) { d.open = true; }); });
+
+  if (window.console && console.log) {
+    console.log('%cHello. You read the console, so we would probably get along.', 'font:600 14px sans-serif;color:#5b3a94');
+    console.log('The contact form is at the bottom of the page.');
+  }
+})();

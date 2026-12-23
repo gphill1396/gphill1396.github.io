@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grant Phillips — Projects</title>
 <meta name="description" content="Apps and tools Grant Phillips has designed and built on his own time.">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111117" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Grant Phillips — Projects">
 <meta property="og:description" content="Apps and tools Grant Phillips has designed and built on his own time.">
+<meta property="og:image" content="https://gphill1396.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
@@ -15,34 +23,36 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/theme.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="8 12 54 44" aria-hidden="true">  <g fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">    <g stroke="currentColor">      <ellipse cx="19.5" cy="24" rx="8.6" ry="7" transform="rotate(-22 19.5 24)"/>      <path d="M28.2 17.5V42.5Q28.2 49.6 20.4 49.6Q15.4 49.6 12.6 46.6"/>    </g>    <g stroke="var(--accent)">      <ellipse cx="44.5" cy="24" rx="8.6" ry="7" transform="rotate(-22 44.5 24)"/>      <path d="M35.8 17.5V51"/>    </g>  </g></svg><span>Grant Phillips</span></a>
+    <a class="brand" href="../"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="5 17 52 30" aria-hidden="true"><path class="g" d="M27 23A11.4 11.4 0 1 0 31.4 32H20.8"/><path class="p" d="M38.6 46V20.6h6.6a7.6 7.6 0 0 1 0 15.2h-6.6"/></svg><span>Grant Phillips</span></a>
     <nav class="nav" aria-label="Sections">
       <a href="#built">Built</a>
-      <a href="#contact">Contact</a>
+      <a href="../#work">Work</a>
+      <a href="../#contact">Contact</a>
     </nav>
+    <button class="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
   </div>
 </header>
 
+<main id="main">
+
 <div class="wrap hero" id="top">
-  <div class="hero-solo">
-    <div class="pitch">
-      <span class="mono">Grant Phillips · Projects</span>
-      <h1>I build the tools I wish already existed.</h1>
-      <p>A deck tracker for my Magic playgroup, a phone game, a live-audio mixer you control by text. Small, finished, used by real people. Mostly React and TypeScript.</p>
-    </div>
+  <div class="pitch">
+    <span class="mono">Side projects</span>
+    <h1>I build the tools I wish already existed.</h1>
+    <p>A deck tracker for my Magic playgroup, a phone game, a live-audio mixer you control by text. Small, finished, used by real people. Mostly React and TypeScript.</p>
     <div class="cta">
       <a class="btn solid" href="#built">See what I built</a>
-      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn" href="../">Back to my work</a>
     </div>
   </div>
 </div>
-
-<main id="main">
 
 <section id="built">
   <div class="wrap">
@@ -55,30 +65,24 @@
         <h3>Commander Loadout Ledger</h3>
         <p>Deck and game tracker for Magic: The Gathering Commander. Built for my playgroup and run on our real game data, with loadouts and random deck suggestions.</p>
         <a class="card-link" href="https://gphill1396.github.io/cll/">Open the app</a>
-        <span class="mono">React · TypeScript</span>
+        <span class="mono">React, TypeScript</span>
       </div>
       <div class="card">
         <h3>Headliners</h3>
         <p>A phone game for killing time that isn't shallow: roguelike runs, a persistent build, a daily challenge, and an endless mode, with save-anywhere sessions.</p>
         <a class="card-link" href="https://gphill1396.github.io/headliners/">Play Headliners</a>
-        <span class="mono">Web game · spec-driven</span>
+        <span class="mono">Web game, spec-driven</span>
       </div>
       <div class="card">
         <h3>TextMix</h3>
         <p>Mix live audio by sending a text. A rules-first command parser with an LLM fallback, a phone web UI, and an audio plugin on the other end.</p>
-        <span class="mono">JUCE C++ · Web · early build</span>
+        <span class="mono">JUCE C++ and web, early build</span>
       </div>
       <div class="card">
         <h3>Pup Log</h3>
         <p>A shared tracker for two dogs' meals, walks, and house-training, with a Google Sheet as the database so the history is readable anywhere.</p>
         <a class="card-link" href="https://github.com/gphill1396/frankie-tracker">View the code</a>
-        <span class="mono">Web app · Google Sheets</span>
-      </div>
-      <div class="card">
-        <h3>Lovetta Chores</h3>
-        <p>Household chore and project board for two people: weekly, monthly, and seasonal jobs with a rotating room split.</p>
-        <a class="card-link" href="https://github.com/gphill1396/lovetta-chores">View the code</a>
-        <span class="mono">Web app · GitHub Pages</span>
+        <span class="mono">Web app, Google Sheets</span>
       </div>
       <div class="card">
         <h3>Bones</h3>
@@ -86,26 +90,18 @@
         <span class="mono">Songwriting tool</span>
       </div>
     </div>
+    <p class="aside">These are for fun. The day job is on the <a href="../">main page</a>, and the <a href="../#contact">contact details are there too</a>.</p>
   </div>
 </section>
 
 </main>
 
-<section id="contact">
-  <div class="wrap contact">
-    <div>
-      <h2>Get in touch</h2>
-      <p>Email is the fastest way to reach me.</p>
-    </div>
-    <ul class="links">
-      <li><span class="mono">Email</span><a href="mailto:[email removed]">[email removed]</a></li>
-      <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/phillips-grantk">linkedin.com/in/phillips-grantk</a></li>
-      <li><span class="mono">GitHub</span><a href="https://github.com/gphill1396">github.com/gphill1396</a></li>
-    </ul>
-  </div>
-</section>
 <footer>
-  <div class="wrap mono">© 2026 Grant Phillips · Kettering, Ohio</div>
+  <div class="wrap">
+    <p class="mono">© 2026 Grant Phillips · Dayton, Ohio area</p>
+    <p class="mono">HTML, CSS, and a little JavaScript. No cookies, no analytics, no pop-ups.</p>
+  </div>
 </footer>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>
