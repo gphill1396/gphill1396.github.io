@@ -1,7 +1,7 @@
 /* The other side: same bones as the day site, different rules. Always dark, header mirrored. */
 :root,:root[data-theme],:root:not([data-theme="light"]){
   --bg:#0f0a1c; --surface:#1a1230; --ink:#f3eeff; --muted:#b7abd6; --line:#34294f;
-  --accent:#f0a8c8; --accent-soft:#3a1f3f; --tick:#4d3f73; color-scheme:dark;
+  --accent:#f0a8c8; --accent-soft:#3a1f3f; --tick:#4d3f73; --mark-glow:drop-shadow(0 0 3px rgba(240,168,200,.6)); color-scheme:dark;
 }
 .top .wrap{flex-direction:row-reverse}
 .brand{margin-right:0;margin-left:auto;flex-direction:row-reverse}
