@@ -131,6 +131,8 @@ footer{padding:24px 0 40px;background:var(--surface)}
 .how h3{font-size:21px;font-weight:700;margin-bottom:8px}
 .how p{color:var(--muted);font-size:16px;line-height:1.6;max-width:48ch}
 @media (max-width:700px){.how{grid-template-columns:1fr;gap:28px}}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand .mark{width:30px;height:auto;flex:none}
 body{line-height:1.65}
 section{padding:72px 0}
 .sec-head{margin-bottom:40px}
