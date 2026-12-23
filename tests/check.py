@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Checks to run before every push: python3 tests/check.py
+Static checks only, no browser needed. Exits 1 if anything fails."""
+import os, re, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAGES = ["index.html", "elsewhere/index.html", "projects/index.html", "404.html", "music/index.html"]
+fails = []
+
+def check(ok, what):
+    print(("PASS  " if ok else "FAIL  ") + what)
+    if not ok:
+        fails.append(what)
+
+def read(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf8") as f:
+        return f.read()
+
+# 1. Every internal link and in-page jump points at something that exists.
+broken = []
+for page in PAGES:
+    html = read(page)
+    ids = set(re.findall(r'\sid="([^"]+)"', html))
+    base = os.path.dirname(os.path.join(ROOT, page))
+    for url in re.findall(r'(?:href|src)="([^"]+)"', html):
+        if url.startswith(("http://", "https://")):
+            continue
+        path, _, frag = url.partition("#")
+        if not path:
+            if frag and frag not in ids:
+                broken.append(f"{page}: {url}")
+            continue
+        target = os.path.join(ROOT, path.lstrip("/")) if path.startswith("/") else os.path.normpath(os.path.join(base, path))
+        if os.path.isdir(target):
+            target = os.path.join(target, "index.html")
+        if not os.path.exists(target) or (frag and f'id="{frag}"' not in open(target, encoding="utf8").read()):
+            broken.append(f"{page}: {url}")
+check(not broken, f"internal links resolve {broken or ''}")
+
+# 2. No personal contact details anywhere that is served.
+personal = re.compile(r"mailto:|[\w.+-]+@[\w-]+\.[a-z]{2,}|\(\d{3}\)\s?\d{3}-\d{4}|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b", re.I)
+leaks = []
+for folder, _, files in os.walk(ROOT):
+    if ".git" in folder or folder.endswith("tests"):
+        continue
+    for name in files:
+        if name.endswith((".html", ".css", ".js", ".txt", ".xml", ".svg", ".md")):
+            rel = os.path.relpath(os.path.join(folder, name), ROOT)
+            if personal.search(read(rel)):
+                leaks.append(rel)
+check(not leaks, f"no email address or phone number in site files {leaks or ''}")
+try:
+    pdf = subprocess.run(["pdftotext", os.path.join(ROOT, "Grant-Phillips-Resume.pdf"), "-"], capture_output=True, text=True).stdout
+    check(not personal.search(pdf), "no email address or phone number in the resume PDF")
+except FileNotFoundError:
+    print("SKIP  resume PDF text check (pdftotext not installed)")
+
+# 3. Outside links and the resume open in a new tab.
+home = read("index.html")
+plain = [t for p in PAGES for t in re.findall(r'<a\b[^>]*\bhref="https?://[^"]*"[^>]*>', read(p)) if 'target="_blank"' not in t or "noopener" not in t]
+check(not plain, f"outside links open in a new tab {plain[:2] or ''}")
+check(all('target="_blank"' in t for t in re.findall(r'<a\b[^>]*Resume\.pdf"[^>]*>', home)), "resume links open in a new tab")
+
+# 4. The home page stays about professional work.
+body = re.sub(r"<[^>]+>", " ", home[home.index("<body"):])
+off_topic = [w for w in ("drum", "band", "spotify", "song") if re.search(rf"\b{w}", body, re.I)]
+check(not off_topic, f"home page text has no off-topic words {off_topic or ''}")
+
+# 5. Security settings are still in place.
+check(all("Content-Security-Policy" in read(p) for p in PAGES[:4]), "every page sets a content security policy")
+check(not any(re.search(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)", read(p)) for p in PAGES), "no inline scripts")
+check(not any(re.search(r'\sstyle="', read(p)) for p in PAGES), "no inline style attributes")
+check("access_key" not in home, "form key is not in the page markup")
+
+print()
+print("All checks passed." if not fails else f"{len(fails)} check(s) failed.")
+sys.exit(1 if fails else 0)

@@ -1,0 +1,34 @@
+# CLAUDE.md: gphill1396.github.io
+
+Grant Phillips's portfolio, served at grantphillips.studio by GitHub Pages. Its first job is to help Grant get hired as a product owner. Every change is judged against that.
+
+## Layout
+
+- `index.html`: the home page. Hero, case studies (one shown at a time), how I work, the career and projects board, contact form.
+- `projects/index.html`: side projects. Linked from the board.
+- `elsewhere/index.html`: personal creative work. Reached only through the dot in the home page footer. `music/index.html` just forwards to it.
+- `404.html`: not-found page. Uses absolute paths because it is served at any depth.
+- `assets/site.css`, `assets/site.js`, `assets/theme.js`: shared styles and behaviour. `assets/otherside.css` restyles `elsewhere/`.
+- `Grant-Phillips-Resume.pdf`: the public resume.
+- `tests/check.py`: run before every push.
+
+There is no build step. The HTML files are the source of truth, so edit them directly and keep the header, footer and logo markup the same on every page.
+
+## Rules
+
+- **Contact details:** no email address, phone number or street address anywhere, including the resume PDF. People reach Grant through the contact form or LinkedIn. Location is "Dayton, Ohio area".
+- **Home page scope:** professional work only. Personal creative work stays on `elsewhere/` and is not added to the menu.
+- **Claims:** numbers and wording must match the resume or something Grant has confirmed. Do not round up or infer results.
+- **Copy:** plain and informational. Buttons use verbs. Error messages say what to do next. No slogans.
+- **Links:** outside links, project links and the resume open in a new tab with `rel="noopener"`. Jumps within the site stay in the same tab.
+- **Security:** each page carries a content security policy, so no inline scripts and no `style=""` attributes. Set styles from the stylesheet or from script.
+- **Without scripts:** the page must still read correctly. Tabs fall back to stacked sections and the board shows every card.
+- **Commits:** leave them attributed to Claude. Do not commit under Grant's name.
+
+## Before pushing
+
+1. `python3 tests/check.py` must pass.
+2. Look at the change at phone width (390px) and desktop width (1280px), in light and dark mode.
+3. After any change to links or jumps, click through them: the case study switcher, the board cards, the stat tiles and the sprint strip all point at case studies.
+
+Grant prefers features scoped as user stories with acceptance criteria.

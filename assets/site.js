@@ -101,6 +101,21 @@
     });
   });
 
+  /* Menu: mark the section currently on screen. */
+  if ('IntersectionObserver' in window) {
+    var links = {};
+    $$('.nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        Object.keys(links).forEach(function (id) {
+          if (id === en.target.id) links[id].setAttribute('aria-current', 'true'); else links[id].removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(links).forEach(function (id) { var el = doc.getElementById(id); if (el) spy.observe(el); });
+  }
+
   /* Board filter: all cards, career only, or side projects only. */
   $$('.board-tools').forEach(function (tools) {
     var board = tools.nextElementSibling, btns = $$('button', tools);
@@ -231,6 +246,38 @@
     root.classList.remove('falling');
     $$('.fall').forEach(function (v) { v.remove(); });
   });
+
+  /* Jump buttons: a pair in the bottom right corner that appears once a long page is scrolled. */
+  (function () {
+    var box = doc.createElement('div');
+    box.className = 'jump';
+    var make = function (label, path, to) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', label);
+      b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + path + '"/></svg>';
+      b.addEventListener('click', function () { window.scrollTo(0, to()); });
+      box.appendChild(b);
+      return b;
+    };
+    var end = function () { return Math.max(0, root.scrollHeight - window.innerHeight); };
+    var up = make('Scroll to top', 'M3 10l5-5 5 5', function () { return 0; });
+    var down = make('Scroll to bottom', 'M3 6l5 5 5-5', end);
+    doc.body.appendChild(box);
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var y = window.pageYOffset, on = end() > 600 && y > 240, atEnd = y >= end() - 40;
+      box.classList.toggle('on', on);
+      box.setAttribute('aria-hidden', on ? 'false' : 'true');
+      down.hidden = atEnd;
+      up.tabIndex = on ? 0 : -1;
+      down.tabIndex = on && !atEnd ? 0 : -1;
+    };
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
 
   /* Closed cards on the board still print. */
   window.addEventListener('beforeprint', function () { $$('details').forEach(function (d) { d.open = true; }); });
