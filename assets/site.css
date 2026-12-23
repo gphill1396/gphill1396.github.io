@@ -1,13 +1,13 @@
 /* Plan: one quiet column, 1080px max. Ink on cool paper, a single spruce accent.
    Signature: a 16-step drum grid in the hero. Everything else stays plain. */
 :root{
-  --bg:#f3f6f5; --surface:#ffffff; --ink:#13212a; --muted:#566670; --line:#d3dcdb; --accent:#0b6b66; --accent-soft:#dcebe9;
+  --bg:#f5f5f8; --surface:#ffffff; --ink:#13212a; --muted:#566670; --line:#dcdbe4; --accent:#5b3a94; --accent-soft:#e7e1f2;
   --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1618;--surface:#151f22;--ink:#e5eeed;--muted:#98aaac;--line:#28373a;--accent:#56c9bf;--accent-soft:#17302f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1618;--surface:#151f22;--ink:#e5eeed;--muted:#98aaac;--line:#28373a;--accent:#56c9bf;--accent-soft:#17302f;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111117;--surface:#191921;--ink:#e9e9f0;--muted:#a2a3b3;--line:#2d2d3a;--accent:#b9a4f0;--accent-soft:#241d3a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111117;--surface:#191921;--ink:#e9e9f0;--muted:#a2a3b3;--line:#2d2d3a;--accent:#b9a4f0;--accent-soft:#241d3a;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
