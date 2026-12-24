@@ -82,6 +82,13 @@ main:focus{outline:0}
 
 /* ---------- hero ---------- */
 .hero{padding-top:64px;padding-bottom:8px}
+.hero-photo{display:none}
+@media (min-width:1100px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:center}
+  .hero-photo{display:block;width:240px;height:240px;border-radius:50%;border:1px solid var(--line);object-fit:cover}
+  .hero .sprints{grid-column:1 / -1}
+  .me-photo{display:none}
+}
 .pitch{max-width:900px}
 .pitch .mono{display:block;margin-bottom:16px}
 .pitch h1{font-size:clamp(36px,6vw,66px);font-weight:800;letter-spacing:-.025em}
