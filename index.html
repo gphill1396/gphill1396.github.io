@@ -232,7 +232,7 @@
               <dt>Jira</dt>
               <dd><ul>
                 <li><b>Valeris</b> <span>Built shared filters and dashboards that replaced spreadsheets on people's own machines.</span> <a href="#valeris">Valeris case study</a></li>
-                <li><b>HyperThought</b> <span>Turned 250+ Jira tickets into product roadmaps.</span> <a href="#hyperthought">HyperThought case study</a></li>
+                <li><b>HyperThought</b> <span>Turned 250+ Jira tickets into product roadmaps, and sorted user requests on a quad chart of impact against difficulty.</span> <a href="#hyperthought">HyperThought case study</a></li>
               </ul></dd>
             </div>
             <div>
@@ -410,7 +410,7 @@
             <p>A platform that materials researchers and data scientists at the Air Force Research Lab used to store, find, and share research data, across three separate environments. I started as the analyst documenting it and grew into owning it.</p>
           </div>
           <div>
-            <div class="metrics"><span>7x trained users, to about 270</span><span>120+ sprints</span></div>
+            <div class="metrics"><span>7x trained users, to about 270</span><span>120+ sprints</span><span>1 GB lab upload: 72 min to 15</span></div>
             <p class="ctx">Systems Analyst to Product Owner, BlueHalo for AFRL, 2019 to 2025</p>
           </div>
         </header>
@@ -439,12 +439,16 @@
           <div>
             <h4>What I did</h4>
             <ul>
-              <li>Used the platform's own usage metrics to help decide where new feature work should go.</li>
+              <li>Built monthly usage reports by user and upload volume, and used them to help decide where new feature work should go.</li>
               <li>Took part in the group decision to move effort from process modeling to file storage and metadata, and helped take it to senior stakeholders for approval.</li>
               <li>Turned a 250+ ticket backlog into roadmaps weighed against developer estimates, and moved the team from ad hoc work to two-week sprints.</li>
+              <li>Sorted user requests on a Jira quad chart of impact against difficulty: major wins, quick wins, fill-ins, and thankless tasks. Built dashboards for the roadmap, the current sprint, and bugs by priority.</li>
               <li>Kept asking materials researchers how their metadata related to itself and to the thing it described until I could explain it back. That helped drive how HyperThought structured its metadata.</li>
-              <li>Worked with data engineers on the ETL and metadata workflows that moved research data between systems, and did QA on two new environments before each opened to users.</li>
-              <li>Presented user numbers and incoming requests to senior leadership every quarter, and built the user guides, forums, and training videos.</li>
+              <li>Worked with data engineers on the ETL and metadata workflows that moved research data between systems. Drove the requirements and drew the activity diagrams for the parsers that turned lab equipment output into metadata as files arrived.</li>
+              <li>Did QA on two new environments before each opened to users.</li>
+              <li>Designed Spike's interface to match the other HyperThought tools, added scheduled monitoring and transfer-job tags at users' request, and tested its performance on different network setups.</li>
+              <li>When other lab organizations wanted HyperThought without paying for the metadata license, worked between those users and the developers on a scaled-back version that left out customizable metadata. It still met their need: getting data out of isolated labs.</li>
+              <li>Presented user numbers and incoming requests to senior leadership every quarter. Built the user guides, forums, and training videos, wrote the release notes, and took roadshows to research groups.</li>
             </ul>
           </div>
           <div>
@@ -454,6 +458,8 @@
               <li>Metadata was attached automatically when files were uploaded, so new data was ready to search.</li>
               <li>Researchers could build a custom search, save it, and share it with colleagues. Someone who wanted all the data on ultimate tensile strength could pull it up.</li>
               <li>API access from researchers' own notebooks, built because the research showed they wanted less time in the interface, not more.</li>
+              <li>Spike: performance testing led to multi-threading, which cut the time for 1 GB of lab data to appear in HyperThought from 1 hour 12 minutes to 15 minutes.</li>
+              <li>Other lab organizations could adopt HyperThought without the license cost standing in the way.</li>
               <li>Predictable delivery across 120+ sprints.</li>
             </ul>
             <h4>How it ended</h4>
@@ -479,6 +485,7 @@
           <div><dt>Role</dt><dd>Requirements lead and UI/UX designer</dd></div>
           <div><dt>When</dt><dd>September 2021, when the factory was founded, to May 2025</dd></div>
           <div><dt>Team</dt><dd>Two developers, plus me on requirements, design, QA, and customer communication</dd></div>
+          <div><dt>Tools</dt><dd>Adobe XD, Jira, Salesforce. The site ran on Python, Django, and Bootstrap.</dd></div>
           <div><dt>For</dt><dd>WPAFB's software factory, through <a href="https://bluehalo.com/" target="_blank" rel="noopener">BlueHalo<span class="sr"> (opens in a new tab)</span></a></dd></div>
           <div><dt>Background</dt><dd><a href="https://www.afrl.af.mil/News/Article/2899148/new-daf-software-factory-aims-to-digitally-transform-afrl/" target="_blank" rel="noopener">AFRL announcement of the software factory<span class="sr"> (opens in a new tab)</span></a></dd></div>
         </dl>
@@ -490,8 +497,9 @@
           <div>
             <h4>What I did</h4>
             <ul>
-              <li>Designed and deployed the public site: its architecture, contact forms, the experience for customers and vendors, and customer onboarding.</li>
-              <li>Gathered the requirements, handled much of the customer communication, and did QA on the site.</li>
+              <li>Started with an ideation session on what belonged on the site, then reviewed it with stakeholders to set the minimum viable product.</li>
+              <li>Designed and deployed the public site: its architecture, contact forms, the experience for customers and vendors, and customer onboarding. Wireframes and responsive prototypes were built in Adobe XD, then written up as development stories in Jira.</li>
+              <li>Gathered the requirements, handled much of the customer communication, and did QA on the site. After launch I ran my test suites and kept its calendar and resources current.</li>
               <li>Led the requirements and the build of the Salesforce integration, which sent each contact form submission to a Hangar 18 queue.</li>
               <li>Wrote the factory's guides to user-centered design and the SDLC, presented at Air Force requirements workshops of 100+ people.</li>
             </ul>
