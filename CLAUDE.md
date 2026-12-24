@@ -4,7 +4,7 @@ Grant Phillips's portfolio, served at grantphillips.studio by GitHub Pages. Its 
 
 ## Layout
 
-- `index.html`: the home page. Hero, case studies (one shown at a time), how I work, the career and projects board, contact form.
+- `index.html`: the home page. Hero, case studies (one shown at a time), how I work, testimonials from LinkedIn, the career and projects board, contact form.
 - Skills on the home page: one closed `<details class="skill-src">` list in `index.html` holds every skill and the places it was used. `site.js` turns it into chips with one panel. Add `data-lead` to a skill to show it in the first row, and `data-app` to a place that is a side project (jobs are listed first). A skill with no confirmed place goes on the group's "Also" line, not in a chip.
 - `projects/index.html`: side projects. Linked from the board.
 - `elsewhere/index.html`: personal creative work. Reached only through the dot in the home page footer. `music/index.html` just forwards to it.
@@ -25,6 +25,7 @@ There is no build step. The HTML files are the source of truth, so edit them dir
 - **Security:** each page carries a content security policy, so no inline scripts and no `style=""` attributes. Set styles from the stylesheet or from script.
 - **Without scripts:** the page must still read correctly. Tabs fall back to stacked sections and the board shows every card.
 - **Accessibility:** a link that opens a new tab ends with `<span class="sr"> (opens in a new tab)</span>`. Form fields use `--field` for their border so the edge is visible. A link on its own line needs a target at least 24px tall. Nothing may widen the page at 320px.
+- **Testimonials:** the quotes are exact excerpts from recommendations on Grant's LinkedIn profile. Never reword one. Mark a cut with `<span class="cut">[…]</span>`, and keep each person's name, title and relationship as LinkedIn shows them.
 - **About:** the section opens with who Grant is (`.me`), then the board. Personal statements there must be things Grant has said himself.
 - **Commits:** leave them attributed to Claude. Do not commit under Grant's name.
 
