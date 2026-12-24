@@ -20,13 +20,13 @@ There is no build step. The HTML files are the source of truth, so edit them dir
 - **Contact details:** no email address, phone number or street address anywhere, including the resume PDF. People reach Grant through the contact form or LinkedIn. Location is "Dayton, Ohio area".
 - **Home page scope:** professional work only. Personal creative work stays on `elsewhere/` and is not added to the menu.
 - **Claims:** numbers and wording must match the resume or something Grant has confirmed. Do not round up or infer results.
-- **Public detail:** about Grant's current employer and its client, the site and the public resume say no more than his LinkedIn profile does. Exact incident counts, team sizes, client details and the causes of incidents are for interviews, not for the site. The full figures live in the Master Resume in Drive.
+- **Public detail:** about Grant's current employer and its client, exact incident counts and the causes of incidents stay off the site and the public resume. They are for interviews, and the full figures live in the Master Resume in Drive. Grant has cleared team size, the move from four clients to seven, and "largest clients" for public pages.
 - **Copy:** plain and informational. Buttons use verbs. Error messages say what to do next. No slogans.
 - **Links:** outside links, project links and the resume open in a new tab with `rel="noopener"`. Jumps within the site stay in the same tab.
 - **Security:** each page carries a content security policy, so no inline scripts and no `style=""` attributes. Set styles from the stylesheet or from script.
 - **Without scripts:** the page must still read correctly. Tabs fall back to stacked sections and the board shows every card.
 - **Accessibility:** a link that opens a new tab ends with `<span class="sr"> (opens in a new tab)</span>`. Form fields use `--field` for their border so the edge is visible. A link on its own line needs a target at least 24px tall. Nothing may widen the page at 320px.
-- **Testimonials:** the quotes are exact excerpts from recommendations on Grant's LinkedIn profile. Never reword one. Mark a cut with `<span class="cut">[…]</span>`, and keep each person's name, title and relationship as LinkedIn shows them.
+- **Testimonials:** four short highlights from recommendations on Grant's LinkedIn profile, quoted exactly and never reworded. No names, titles or links on a quote, only the relationship (manager, teammate). One link under them goes to his LinkedIn profile.
 - **About:** the section opens with who Grant is (`.me`), then the board. Personal statements there must be things Grant has said himself.
 - **Commits:** leave them attributed to Claude. Do not commit under Grant's name.
 

@@ -81,7 +81,7 @@ check(len(skills) == home.count("<dt>", home.index('id="skills"'), home.index('c
 check(sum(bool(lead) for lead, _, _ in skills) == 8, "eight skills in the first row")
 
 # 7. Detail kept for interviews stays off the public pages.
-held = ["657", "13-person", "about 120", "12 developers", "four clients", "restatement"]
+held = ["657", "about 120", "restatement"]
 found = [w for w in held if any(w in read(p) for p in PAGES)]
 check(not found, f"no interview-only detail on public pages {found or ''}")
 
