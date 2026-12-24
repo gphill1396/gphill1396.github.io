@@ -63,8 +63,8 @@ main:focus{outline:0}
 .brand .mark{width:32px;height:auto;flex:none;overflow:visible;filter:var(--mark-glow,none)}
 .mark path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
 .mark .g{stroke:var(--accent)}
-.mark .s1{stop-color:var(--accent)}
-.mark .s2{stop-color:currentColor}
+/* Two solid colours: the G in the accent, the P in the text colour. */
+.mark .p{stroke:currentColor}
 .brand:hover .mark .g{stroke:var(--ink)}
 .nav{display:flex;gap:2px 20px}
 .nav a{padding:8px 0;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
