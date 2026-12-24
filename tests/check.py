@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks to run before every push: python3 tests/check.py
-Static checks only, no browser needed. Exits 1 if anything fails."""
+Static checks only, no browser needed. Exits 1 if anything fails.
+After changing a file in assets/, run it once with --stamp to update the version on its links."""
 import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,6 +27,7 @@ for page in PAGES:
         if url.startswith(("http://", "https://")):
             continue
         path, _, frag = url.partition("#")
+        path = path.partition("?")[0]
         if not path:
             if frag and frag not in ids:
                 broken.append(f"{page}: {url}")
@@ -84,6 +86,28 @@ check(sum(bool(lead) for lead, _, _ in skills) == 8, "eight skills in the first 
 held = ["657", "about 120", "restatement"]
 found = [w for w in held if any(w in read(p) for p in PAGES)]
 check(not found, f"no interview-only detail on public pages {found or ''}")
+
+# 8. Shared styles and scripts are linked with a version taken from their content, so a
+#    browser never pairs a new page with an old cached stylesheet. Run with --stamp to update.
+import hashlib
+ASSET = re.compile(r'((?:href|src)=")([^"?]*assets/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]*)?(")')
+stale = []
+for page in PAGES:
+    html = read(page)
+    base = os.path.dirname(os.path.join(ROOT, page))
+    def stamp(m):
+        rel = m.group(2)
+        target = os.path.join(ROOT, rel.lstrip("/")) if rel.startswith("/") else os.path.normpath(os.path.join(base, rel))
+        ver = hashlib.sha1(open(target, "rb").read()).hexdigest()[:8]
+        return f"{m.group(1)}{rel}?v={ver}{m.group(3)}"
+    fresh = ASSET.sub(stamp, html)
+    if fresh != html:
+        if "--stamp" in sys.argv:
+            with open(os.path.join(ROOT, page), "w", encoding="utf8") as f:
+                f.write(fresh)
+        else:
+            stale.append(page)
+check(not stale, f"style and script links carry the current version (run: python3 tests/check.py --stamp) {stale or ''}")
 
 print()
 print("All checks passed." if not fails else f"{len(fails)} check(s) failed.")
