@@ -5,6 +5,7 @@ Grant Phillips's portfolio, served at grantphillips.studio by GitHub Pages. Its 
 ## Layout
 
 - `index.html`: the home page. Hero, case studies (one shown at a time), how I work, the career and projects board, contact form.
+- Skills on the home page: one closed `<details class="skill-src">` list in `index.html` holds every skill and the places it was used. `site.js` turns it into chips with one panel. Add `data-lead` to a skill to show it in the first row, and `data-app` to a place that is a side project (jobs are listed first). A skill with no confirmed place goes on the group's "Also" line, not in a chip.
 - `projects/index.html`: side projects. Linked from the board.
 - `elsewhere/index.html`: personal creative work. Reached only through the dot in the home page footer. `music/index.html` just forwards to it.
 - `404.html`: not-found page. Uses absolute paths because it is served at any depth.
@@ -29,6 +30,7 @@ There is no build step. The HTML files are the source of truth, so edit them dir
 
 1. `python3 tests/check.py` must pass.
 2. Look at the change at phone width (390px) and desktop width (1280px), in light and dark mode.
-3. After any change to links or jumps, click through them: the case study switcher, the board cards, the stat tiles and the sprint strip all point at case studies.
+3. After any change to links or jumps, click through them: the case study switcher, the board cards, the number line, the skill panel and the sprint strip all point at case studies.
+4. The case studies must not start lower on the page than they do now: about 1,460px down at 390px wide, 1,175px at 1280px.
 
 Grant prefers features scoped as user stories with acceptance criteria.

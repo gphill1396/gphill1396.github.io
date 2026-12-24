@@ -72,6 +72,14 @@ check(not any(re.search(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)", 
 check(not any(re.search(r'\sstyle="', read(p)) for p in PAGES), "no inline style attributes")
 check("access_key" not in home, "form key is not in the page markup")
 
+# 6. Every skill chip has at least one place behind it, with jobs before side projects.
+skills = re.findall(r"<div( data-lead)?>\s*<dt>([^<]+)</dt>\s*<dd><ul>(.*?)</ul></dd>", home, re.S)
+empty = [name for _, name, uses in skills if "<li" not in uses]
+order = [name for _, name, uses in skills if (k := re.findall(r"<li( data-app)?>", uses)) != sorted(k)]
+check(len(skills) == home.count("<dt>", home.index('id="skills"'), home.index('class="stats"')) and not empty and not order,
+      f"every skill lists where it was used, jobs first {empty + order or ''}")
+check(sum(bool(lead) for lead, _, _ in skills) == 8, "eight skills in the first row")
+
 print()
 print("All checks passed." if not fails else f"{len(fails)} check(s) failed.")
 sys.exit(1 if fails else 0)

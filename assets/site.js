@@ -76,6 +76,12 @@
   function go(hash) {
     var el = hash.length > 1 && doc.getElementById(hash.slice(1));
     var list = el && el.parentNode;
+    /* A link to a card on the board opens the card, then the browser scrolls to it as usual. */
+    if (el && el.tagName === 'DETAILS') {
+      if (list.hidden) $('.board-tools [data-filter="all"]').click();
+      el.open = true;
+      return false;
+    }
     if (!list || !list.show) return false;
     list.show(el);
     return true;
@@ -89,6 +95,120 @@
   });
   window.addEventListener('hashchange', function () { go(location.hash); });
   go(location.hash);
+
+  /* Skills: chips made from the list in the page. A chip opens one panel under the row with every
+     place that skill was used; another chip swaps it, and the same chip or Escape closes it. */
+  (function () {
+    var box = $('.skills'), src = box && $('.skill-src', box);
+    if (!src) return;
+    var make = function (tag, cls, text) {
+      var el = doc.createElement(tag);
+      if (cls) el.className = cls;
+      if (text) el.textContent = text;
+      return el;
+    };
+    var bar = make('div', 'skill-bar'), set = make('div', 'skill-set'), panel = make('div', 'skill-panel');
+    var hint = make('p', '', 'Pick a skill to see where I used it.');
+    var all = make('button', 'skill-all', 'All skills');
+    var title = make('h3'), said = make('p', 'sr');
+    var open = null;
+    set.id = 'skill-set';
+    set.setAttribute('role', 'group');
+    set.setAttribute('aria-label', 'Skills');
+    all.type = 'button';
+    all.setAttribute('aria-expanded', 'false');
+    all.setAttribute('aria-controls', 'skill-set');
+    title.id = 'skill-title';
+    panel.id = 'skill-panel';
+    panel.hidden = true;
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-labelledby', 'skill-title');
+    said.setAttribute('role', 'status');
+
+    $$('.skill-group', src).forEach(function (g) {
+      var group = make('div', 'skill-group'), chips = make('div', 'skill-chips'), also = $('.also', g);
+      group.appendChild($('h3', g).cloneNode(true));
+      $$('dl > div', g).forEach(function (item) {
+        var chip = make('button', 'skill' + (item.hasAttribute('data-lead') ? ' lead' : ''), $('dt', item).textContent);
+        chip.type = 'button';
+        chip.setAttribute('aria-expanded', 'false');
+        chip.setAttribute('aria-controls', 'skill-panel');
+        chip.uses = $$('li', item);
+        chip.addEventListener('click', function () { if (open === chip) close(); else show(chip); });
+        chips.appendChild(chip);
+      });
+      group.appendChild(chips);
+      if (also) group.appendChild(also.cloneNode(true));
+      set.appendChild(group);
+    });
+
+    function point() {
+      if (!open) return;
+      var c = open.getBoundingClientRect(), p = panel.getBoundingClientRect();
+      panel.style.setProperty('--x', Math.min(Math.max(c.left + c.width / 2 - p.left, 22), p.width - 22) + 'px');
+    }
+    /* Under the row, or under the chip's own group when every skill is showing. */
+    function place() {
+      var after = set.classList.contains('all') ? open.closest('.skill-group') : set;
+      if (after.nextSibling !== panel) after.parentNode.insertBefore(panel, after.nextSibling);
+    }
+    function close() {
+      if (open) open.setAttribute('aria-expanded', 'false');
+      open = null;
+      panel.hidden = true;
+      said.textContent = '';
+    }
+    function show(chip) {
+      close();
+      open = chip;
+      chip.setAttribute('aria-expanded', 'true');
+      title.textContent = chip.textContent;
+      panel.textContent = '';
+      panel.appendChild(title);
+      [['At work', false], ['In my own apps', true]].forEach(function (part) {
+        var uses = chip.uses.filter(function (li) { return li.hasAttribute('data-app') === part[1]; });
+        if (!uses.length) return;
+        var list = make('ul');
+        uses.forEach(function (li) { list.appendChild(li.cloneNode(true)); });
+        panel.appendChild(make('h4', '', part[0]));
+        panel.appendChild(list);
+      });
+      place();
+      panel.hidden = false;
+      /* Bring a half-hidden chip in the row fully into view, without moving the page. */
+      if (!set.classList.contains('all')) {
+        var c = chip.getBoundingClientRect(), s = set.getBoundingClientRect();
+        if (c.left < s.left + 24) set.scrollLeft -= s.left + 24 - c.left;
+        else if (c.right > s.right - 24) set.scrollLeft += c.right - s.right + 24;
+      }
+      point();
+      said.textContent = chip.textContent + ': used in ' + chip.uses.length + (chip.uses.length === 1 ? ' place' : ' places') + ', listed after the skills.';
+      /* If the panel opened below the screen, scroll just enough to show it, keeping the chip in view. */
+      var low = panel.getBoundingClientRect().bottom + 16 - window.innerHeight;
+      var room = chip.getBoundingClientRect().top - 120;
+      if (low > 0 && room > 0) window.scrollBy(0, Math.min(low, room));
+    }
+    all.addEventListener('click', function () {
+      var on = set.classList.toggle('all');
+      all.setAttribute('aria-expanded', on);
+      all.textContent = on ? 'Fewer skills' : 'All skills';
+      if (open && !on && !open.classList.contains('lead')) close();
+      if (open) { place(); point(); }
+      else if (panel.parentNode !== box) box.insertBefore(panel, set.nextSibling);
+    });
+    box.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !open) return;
+      var chip = open;
+      close();
+      chip.focus();
+    });
+    set.addEventListener('scroll', point, { passive: true });
+    window.addEventListener('resize', point);
+
+    bar.appendChild(hint);
+    bar.appendChild(all);
+    [bar, set, panel, said].forEach(function (el) { box.appendChild(el); });
+  })();
 
   /* Before and after switch on the Valeris figure. */
   $$('.ba').forEach(function (fig) {
