@@ -82,12 +82,15 @@ main:focus{outline:0}
 
 /* ---------- hero ---------- */
 .hero{padding-top:64px;padding-bottom:8px}
-.hero-photo{display:none}
+/* One photo of Grant, in the hero at every width. On phones and tablets it sits to the right of the
+   headline's first two lines, sized to stay shorter than those two lines so it adds no height. */
+.hero-photo{float:right;width:clamp(72px,12vw,120px);height:auto;aspect-ratio:1;margin:0 0 4px 16px;border-radius:50%;border:1px solid var(--line);object-fit:cover}
+@media (max-width:380px){.hero-photo{width:56px;margin-left:12px}}
 @media (min-width:1100px){
   .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:center}
-  .hero-photo{display:block;width:240px;height:240px;border-radius:50%;border:1px solid var(--line);object-fit:cover}
+  .hero-photo{float:none;grid-column:2;grid-row:1;width:240px;margin:0}
+  .hero .pitch{grid-column:1;grid-row:1}
   .hero .sprints{grid-column:1 / -1}
-  .me-photo{display:none}
 }
 .pitch{max-width:900px}
 .pitch .mono{display:block;margin-bottom:16px}
@@ -293,13 +296,11 @@ section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
 .me-bio p{max-width:58ch;font-size:17px;line-height:1.65}
 .me-bio p + p{margin-top:14px}
 .me-bio p:first-child{font-size:21px;line-height:1.5;font-weight:500}
-.me-lead{display:flex;align-items:center;gap:20px}
-.me-photo{flex:none;width:96px;height:96px;border-radius:50%;border:1px solid var(--line);object-fit:cover}
 .me-facts{display:grid;gap:16px;margin:0;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .me-facts dt{margin-bottom:2px;font-size:13px;line-height:1.4;color:var(--muted)}
 .me-facts dd{margin:0;font-size:15.5px;line-height:1.5}
 .board-title{margin-bottom:14px;font-size:21px;font-weight:700}
-@media (max-width:820px){.me{grid-template-columns:1fr;gap:28px;margin-bottom:40px}.me-bio p:first-child{font-size:19px}.me-lead{gap:16px}.me-photo{width:72px;height:72px}}
+@media (max-width:820px){.me{grid-template-columns:1fr;gap:28px;margin-bottom:40px}.me-bio p:first-child{font-size:19px}}
 .board-tools{margin-bottom:16px}
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px;align-items:start}
 .col{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}

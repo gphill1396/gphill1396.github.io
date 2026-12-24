@@ -24,6 +24,7 @@ There is no build step. The HTML files are the source of truth, so edit them dir
 - **Copy:** plain and informational. Buttons use verbs. Error messages say what to do next. No slogans.
 - **Links:** outside links, project links and the resume open in a new tab with `rel="noopener"`. Jumps within the site stay in the same tab.
 - **Logo:** the header mark carries its own `fill`, `stroke` and width attributes on the `<svg>`, so both letters draw even if the stylesheet is stale or missing. The stylesheet only sets the colours.
+- **Photo:** one headshot, `assets/grant-phillips.jpg`, in the hero at every width. Below 1100px it floats to the right of the headline and must stay shorter than two headline lines, so it adds no height. It is not repeated in About.
 - **Security:** each page carries a content security policy, so no inline scripts and no `style=""` attributes. Set styles from the stylesheet or from script.
 - **Without scripts:** the page must still read correctly. Tabs fall back to stacked sections and the board shows every card.
 - **Accessibility:** a link that opens a new tab ends with `<span class="sr"> (opens in a new tab)</span>`. Form fields use `--field` for their border so the edge is visible. A link on its own line needs a target at least 24px tall. Nothing may widen the page at 320px.
