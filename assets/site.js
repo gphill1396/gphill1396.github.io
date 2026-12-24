@@ -123,6 +123,7 @@
     panel.hidden = true;
     panel.setAttribute('role', 'region');
     panel.setAttribute('aria-labelledby', 'skill-title');
+    panel.appendChild(title);
     said.setAttribute('role', 'status');
 
     $$('.skill-group', src).forEach(function (g) {
@@ -135,6 +136,7 @@
         chip.setAttribute('aria-controls', 'skill-panel');
         chip.uses = $$('li', item);
         chip.addEventListener('click', function () { if (open === chip) close(); else show(chip); });
+        chip.addEventListener('focus', function () { keep(chip); });
         chips.appendChild(chip);
       });
       group.appendChild(chips);
@@ -152,6 +154,13 @@
       var after = set.classList.contains('all') ? open.closest('.skill-group') : set;
       if (after.nextSibling !== panel) after.parentNode.insertBefore(panel, after.nextSibling);
     }
+    /* Bring a half-hidden chip in the row fully into view, clear of the faded edge, without moving the page. */
+    function keep(chip) {
+      if (set.classList.contains('all')) return;
+      var c = chip.getBoundingClientRect(), s = set.getBoundingClientRect();
+      if (c.left < s.left + 60) set.scrollLeft -= s.left + 60 - c.left;
+      else if (c.right > s.right - 60) set.scrollLeft += c.right - s.right + 60;
+    }
     function close() {
       if (open) open.setAttribute('aria-expanded', 'false');
       open = null;
@@ -163,8 +172,7 @@
       open = chip;
       chip.setAttribute('aria-expanded', 'true');
       title.textContent = chip.textContent;
-      panel.textContent = '';
-      panel.appendChild(title);
+      while (title.nextSibling) panel.removeChild(title.nextSibling);
       [['At work', false], ['In my own apps', true]].forEach(function (part) {
         var uses = chip.uses.filter(function (li) { return li.hasAttribute('data-app') === part[1]; });
         if (!uses.length) return;
@@ -175,12 +183,7 @@
       });
       place();
       panel.hidden = false;
-      /* Bring a half-hidden chip in the row fully into view, without moving the page. */
-      if (!set.classList.contains('all')) {
-        var c = chip.getBoundingClientRect(), s = set.getBoundingClientRect();
-        if (c.left < s.left + 24) set.scrollLeft -= s.left + 24 - c.left;
-        else if (c.right > s.right - 24) set.scrollLeft += c.right - s.right + 24;
-      }
+      keep(chip);
       point();
       said.textContent = chip.textContent + ': used in ' + chip.uses.length + (chip.uses.length === 1 ? ' place' : ' places') + ', listed after the skills.';
       /* If the panel opened below the screen, scroll just enough to show it, keeping the chip in view. */
@@ -195,6 +198,7 @@
       if (open && !on && !open.classList.contains('lead')) close();
       if (open) { place(); point(); }
       else if (panel.parentNode !== box) box.insertBefore(panel, set.nextSibling);
+      edges();
     });
     box.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape' || !open) return;
@@ -202,12 +206,20 @@
       close();
       chip.focus();
     });
-    set.addEventListener('scroll', point, { passive: true });
+    /* On a narrow screen the row scrolls sideways. Fade the edge that has more chips beyond it. */
+    function edges() {
+      var more = set.scrollWidth - set.clientWidth;
+      set.classList.toggle('more-right', more > 4 && set.scrollLeft < more - 4);
+      set.classList.toggle('more-left', more > 4 && set.scrollLeft > 4);
+    }
+    set.addEventListener('scroll', function () { point(); edges(); }, { passive: true });
+    window.addEventListener('resize', edges);
     window.addEventListener('resize', point);
 
     bar.appendChild(hint);
     bar.appendChild(all);
     [bar, set, panel, said].forEach(function (el) { box.appendChild(el); });
+    edges();
   })();
 
   /* Before and after switch on the Valeris figure. */

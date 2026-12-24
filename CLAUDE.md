@@ -24,6 +24,8 @@ There is no build step. The HTML files are the source of truth, so edit them dir
 - **Links:** outside links, project links and the resume open in a new tab with `rel="noopener"`. Jumps within the site stay in the same tab.
 - **Security:** each page carries a content security policy, so no inline scripts and no `style=""` attributes. Set styles from the stylesheet or from script.
 - **Without scripts:** the page must still read correctly. Tabs fall back to stacked sections and the board shows every card.
+- **Accessibility:** a link that opens a new tab ends with `<span class="sr"> (opens in a new tab)</span>`. Form fields use `--field` for their border so the edge is visible. A link on its own line needs a target at least 24px tall. Nothing may widen the page at 320px.
+- **About:** the section opens with who Grant is (`.me`), then the board. Personal statements there must be things Grant has said himself.
 - **Commits:** leave them attributed to Claude. Do not commit under Grant's name.
 
 ## Before pushing
@@ -31,6 +33,6 @@ There is no build step. The HTML files are the source of truth, so edit them dir
 1. `python3 tests/check.py` must pass.
 2. Look at the change at phone width (390px) and desktop width (1280px), in light and dark mode.
 3. After any change to links or jumps, click through them: the case study switcher, the board cards, the number line, the skill panel and the sprint strip all point at case studies.
-4. The case studies must not start lower on the page than they do now: about 1,460px down at 390px wide, 1,175px at 1280px.
+4. The case studies must not start lower on the page than they do now: about 1,430px down at 390px wide, 1,090px at 1280px.
 
 Grant prefers features scoped as user stories with acceptance criteria.

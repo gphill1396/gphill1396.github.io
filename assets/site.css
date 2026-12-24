@@ -3,7 +3,7 @@
 
 :root{
   --bg:#f5f5f8; --surface:#ffffff; --ink:#13212a; --muted:#566670; --line:#dcdbe4;
-  --accent:#5b3a94; --accent-soft:#e7e1f2; --tick:#b9b4cb;
+  --accent:#5b3a94; --accent-soft:#e7e1f2; --tick:#b9b4cb; --field:#8a8799;
   --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -13,12 +13,12 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#111117; --surface:#191921; --ink:#e9e9f0; --muted:#a2a3b3; --line:#2d2d3a;
-    --accent:#b9a4f0; --accent-soft:#241d3a; --tick:#4b4760; --mark-glow:drop-shadow(0 0 3px rgba(185,164,240,.7)); color-scheme:dark;
+    --accent:#b9a4f0; --accent-soft:#241d3a; --tick:#4b4760; --field:#77778c; --mark-glow:drop-shadow(0 0 3px rgba(185,164,240,.7)); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#111117; --surface:#191921; --ink:#e9e9f0; --muted:#a2a3b3; --line:#2d2d3a;
-  --accent:#b9a4f0; --accent-soft:#241d3a; --tick:#4b4760; --mark-glow:drop-shadow(0 0 3px rgba(185,164,240,.7)); color-scheme:dark;
+  --accent:#b9a4f0; --accent-soft:#241d3a; --tick:#4b4760; --field:#77778c; --mark-glow:drop-shadow(0 0 3px rgba(185,164,240,.7)); color-scheme:dark;
 }
 
 /* ---------- base ---------- */
@@ -35,8 +35,22 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .mono{font:400 13px/1.5 var(--mono);letter-spacing:.02em;color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Keeps a link's hidden note inside the link, so it cannot widen the page from inside a scrolling row. */
+a[target="_blank"]{position:relative}
 .skip{position:absolute;left:16px;top:-80px;z-index:30;padding:10px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
+main:focus{outline:0}
+/* Keyboard focus never lands under the jump buttons. */
+html{scroll-padding-bottom:124px}
+/* Links that stand on their own line get a taller target. */
+.next a,.board-more a,.card-link,.skill-panel li a,.sprints figcaption a,.tk p > a:only-child,.feature p > a:only-child,p.mono > a:only-child{display:inline-block;padding-block:3px}
+/* On a short screen, such as a zoomed-in one, nothing stays pinned. */
+@media (max-height:420px){.top,.casebar{position:static!important}}
+/* In high-contrast mode, fills are removed, so mark the chosen item with an outline. */
+@media (forced-colors:active){
+  .skill[aria-expanded="true"],.seg button[aria-pressed="true"],[role="tab"][aria-selected="true"]{outline:2px solid Highlight;outline-offset:-2px}
+  .skill-set{-webkit-mask-image:none!important;mask-image:none!important}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -125,6 +139,9 @@ section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
 .skill-all{flex:none;padding:4px 0;border:0;background:none;color:var(--accent);font-weight:600;font-size:15px;line-height:1.5;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .skill-set{display:flex;gap:8px;margin:0 -24px;padding:3px 24px;overflow-x:auto;scrollbar-width:none}
 .skill-set::-webkit-scrollbar{display:none}
+.skill-set.more-right:not(.all){-webkit-mask-image:linear-gradient(to left,transparent,#000 56px);mask-image:linear-gradient(to left,transparent,#000 56px)}
+.skill-set.more-left:not(.all){-webkit-mask-image:linear-gradient(to right,transparent,#000 56px);mask-image:linear-gradient(to right,transparent,#000 56px)}
+.skill-set.more-left.more-right:not(.all){-webkit-mask-image:linear-gradient(to right,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
 .skill-set .skill-group,.skill-set .skill-chips{display:contents}
 .skill-set:not(.all) .skill-group > h3,.skill-set:not(.all) .also,.skill-set:not(.all) .skill:not(.lead){display:none}
 .skill{flex:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:500;font-size:14px;line-height:1.5;white-space:nowrap;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
@@ -305,7 +322,7 @@ section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
 .js .form{display:grid}
 .field{display:grid;gap:6px}
 .field label{font-weight:600;font-size:15px}
-.field input,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.field input,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--field);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
 .field textarea{min-height:130px;resize:vertical}
 .field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 .form .btn{justify-self:start}
