@@ -40,8 +40,8 @@ a[target="_blank"]{position:relative}
 .skip{position:absolute;left:16px;top:-80px;z-index:30;padding:10px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
 main:focus{outline:0}
-/* Keyboard focus never lands under the jump buttons. */
-html{scroll-padding-bottom:124px}
+/* The jump buttons step aside while the keyboard is in use, so focus is never hidden under them. */
+:root:has(:focus-visible):not(:has(.jump :focus-visible)) .jump{opacity:0;pointer-events:none}
 /* Links that stand on their own line get a taller target. */
 .next a,.board-more a,.card-link,.skill-panel li a,.sprints figcaption a,.tk p > a:only-child,.feature p > a:only-child,p.mono > a:only-child{display:inline-block;padding-block:3px}
 /* On a short screen, such as a zoomed-in one, nothing stays pinned. */
@@ -146,7 +146,8 @@ section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
 .skill-set:not(.all) .skill-group > h3,.skill-set:not(.all) .also,.skill-set:not(.all) .skill:not(.lead){display:none}
 .skill{flex:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:500;font-size:14px;line-height:1.5;white-space:nowrap;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
 @media (pointer:coarse){.skill{padding:9px 13px}}
-.skill:hover{border-color:var(--accent);color:var(--accent)}
+/* Hover colours only where there is a real pointer, so a touch never gets stuck on them. */
+@media (hover:hover){.skill:hover{border-color:var(--accent);color:var(--accent)}}
 .skill[aria-expanded="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
 .skill-set.all{display:grid;gap:18px;padding-top:8px;overflow:visible}
 .skill-set.all .skill-group{display:block}

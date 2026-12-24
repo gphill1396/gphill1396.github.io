@@ -135,8 +135,15 @@
         chip.setAttribute('aria-expanded', 'false');
         chip.setAttribute('aria-controls', 'skill-panel');
         chip.uses = $$('li', item);
-        chip.addEventListener('click', function () { if (open === chip) close(); else show(chip); });
-        chip.addEventListener('focus', function () { keep(chip); });
+        /* A tap must not move the row or the page before the click lands, so the press itself does not
+           focus the chip; the click focuses it without scrolling. */
+        chip.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        chip.addEventListener('click', function () {
+          chip.focus({ preventScroll: true });
+          if (open === chip) close(); else show(chip);
+        });
+        /* Keyboard focus only. A tap also focuses the chip, and moving the row under the finger loses the tap. */
+        chip.addEventListener('focus', function () { if (chip.matches(':focus-visible')) keep(chip); });
         chips.appendChild(chip);
       });
       group.appendChild(chips);
