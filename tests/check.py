@@ -64,7 +64,10 @@ check(not plain, f"outside links open in a new tab {plain[:2] or ''}")
 check(all('target="_blank"' in t for t in re.findall(r'<a\b[^>]*Resume\.pdf"[^>]*>', home)), "resume links open in a new tab")
 
 # 4. The home page stays about professional work.
-body = re.sub(r"<[^>]+>", " ", home[home.index("<body"):])
+# The About bio is the one place music may be mentioned, in a plain sentence with no links.
+bio = re.search(r'<div class="me-bio">.*?</div>', home, re.S).group(0)
+check("<a" not in bio, "About bio has no links")
+body = re.sub(r"<[^>]+>", " ", home[home.index("<body"):].replace(bio, ""))
 off_topic = [w for w in ("drum", "band", "spotify", "song") if re.search(rf"\b{w}", body, re.I)]
 check(not off_topic, f"home page text has no off-topic words {off_topic or ''}")
 
