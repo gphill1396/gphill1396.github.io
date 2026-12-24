@@ -80,6 +80,11 @@ check(len(skills) == home.count("<dt>", home.index('id="skills"'), home.index('c
       f"every skill lists where it was used, jobs first {empty + order or ''}")
 check(sum(bool(lead) for lead, _, _ in skills) == 8, "eight skills in the first row")
 
+# 7. Detail kept for interviews stays off the public pages.
+held = ["657", "13-person", "about 120", "12 developers", "four clients", "restatement"]
+found = [w for w in held if any(w in read(p) for p in PAGES)]
+check(not found, f"no interview-only detail on public pages {found or ''}")
+
 print()
 print("All checks passed." if not fails else f"{len(fails)} check(s) failed.")
 sys.exit(1 if fails else 0)
