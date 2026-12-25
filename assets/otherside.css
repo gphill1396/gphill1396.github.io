@@ -15,7 +15,6 @@
 .feature-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
 .feature h3{font-size:24px;font-weight:700}
 .feature p{max-width:68ch;margin-top:10px;color:var(--muted)}
-.listen .listen-row{margin-top:16px}
 .listen .player{display:block;width:100%;height:352px;margin-top:16px;border:0;border-radius:12px;background:var(--bg)}
 .card ul{display:grid;gap:8px;margin:0;padding-left:18px;font-size:15.5px;line-height:1.6;color:var(--muted)}
 

@@ -76,9 +76,10 @@ check(all("Content-Security-Policy" in read(p) for p in PAGES[:4]), "every page 
 check(not any(re.search(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)", read(p)) for p in PAGES), "no inline scripts")
 check(not any(re.search(r'\sstyle="', read(p)) for p in PAGES), "no inline style attributes")
 check("access_key" not in home, "form key is not in the page markup")
-# The Spotify player on the other side loads only when a visitor asks for it: no page has a
-# frame in its markup, and only that page's policy lets a frame in, from Spotify alone.
-check(not any("<iframe" in read(p) for p in PAGES), "no third-party frame is built into a page")
+# The Spotify player is built into the other side's markup, so it plays without scripts. It is the
+# only frame on the site: no other page has one, and only that page's policy lets a frame in.
+check(all(("<iframe" in read(p)) == (p == "elsewhere/index.html") for p in PAGES), "only the other side has a frame")
+check(re.findall(r'<iframe[^>]*\bsrc="([^"]*)"', read("elsewhere/index.html")) == ["https://open.spotify.com/embed/playlist/3144Zwv1I7gisl8hQUjC2p"], "the one frame is the Spotify playlist")
 frames = {p: re.findall(r"frame-src ([^;\"]*)", read(p)) for p in PAGES}
 check(all(v == (["https://open.spotify.com"] if p == "elsewhere/index.html" else []) for p, v in frames.items()),
       f"only the other side may frame Spotify, and nothing else {[p for p, v in frames.items() if v] or ''}")

@@ -421,31 +421,6 @@
     update();
   })();
 
-  /* Spotify player: nothing is fetched from Spotify until the visitor asks for it. */
-  $$('[data-spotify]').forEach(function (box) {
-    var link = $('a[href^="https://open.spotify.com/"]', box);
-    if (!link) return;
-    var name = box.getAttribute('data-spotify-title') || 'Spotify';
-    var btn = doc.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn solid';
-    btn.textContent = 'Load the player';
-    var row = doc.createElement('p');
-    row.className = 'listen-row';
-    row.appendChild(btn);
-    box.insertBefore(row, link.parentNode);
-    btn.addEventListener('click', function () {
-      var frame = doc.createElement('iframe');
-      frame.className = 'player';
-      frame.title = 'Spotify player: ' + name;
-      frame.setAttribute('allow', 'encrypted-media; clipboard-write; fullscreen; picture-in-picture');
-      frame.setAttribute('loading', 'lazy');
-      frame.src = 'https://open.spotify.com/embed/' + box.getAttribute('data-spotify');
-      row.parentNode.replaceChild(frame, row);
-      frame.focus();
-    });
-  });
-
   /* Closed cards on the board still print. */
   window.addEventListener('beforeprint', function () { $$('details').forEach(function (d) { d.open = true; }); });
 
