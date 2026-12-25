@@ -61,6 +61,8 @@
     });
     list.parentNode.insertBefore(bar, list);
     list.classList.add('is-tabs');
+    /* Its items are tab panels now, so it no longer reads as a list. */
+    list.setAttribute('role', 'none');
     pick(0, false);
     /* The switcher is sticky, so its own position is no use as a target from further down the page.
        Aim at the top of the panel list instead, leaving room for whatever is pinned above it. */
@@ -271,6 +273,15 @@
     window.addEventListener('beforeprint', function () { show('all'); });
   });
 
+  /* The board is a keyboard stop only while it scrolls sideways. */
+  $$('.board').forEach(function (board) {
+    var fit = function () {
+      if (board.scrollWidth > board.clientWidth + 1) board.tabIndex = 0; else board.removeAttribute('tabindex');
+    };
+    fit();
+    window.addEventListener('resize', fit);
+  });
+
   /* Sprint strip: marks fill in one by one, and each era points at its case study. */
   var strip = $('.strip');
   if (strip) {
@@ -420,31 +431,6 @@
     window.addEventListener('resize', update);
     update();
   })();
-
-  /* Spotify player: nothing is fetched from Spotify until the visitor asks for it. */
-  $$('[data-spotify]').forEach(function (box) {
-    var link = $('a[href^="https://open.spotify.com/"]', box);
-    if (!link) return;
-    var name = box.getAttribute('data-spotify-title') || 'Spotify';
-    var btn = doc.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn solid';
-    btn.textContent = 'Load the player';
-    var row = doc.createElement('p');
-    row.className = 'listen-row';
-    row.appendChild(btn);
-    box.insertBefore(row, link.parentNode);
-    btn.addEventListener('click', function () {
-      var frame = doc.createElement('iframe');
-      frame.className = 'player';
-      frame.title = 'Spotify player: ' + name;
-      frame.setAttribute('allow', 'encrypted-media; clipboard-write; fullscreen; picture-in-picture');
-      frame.setAttribute('loading', 'lazy');
-      frame.src = 'https://open.spotify.com/embed/' + box.getAttribute('data-spotify');
-      row.parentNode.replaceChild(frame, row);
-      frame.focus();
-    });
-  });
 
   /* Closed cards on the board still print. */
   window.addEventListener('beforeprint', function () { $$('details').forEach(function (d) { d.open = true; }); });
