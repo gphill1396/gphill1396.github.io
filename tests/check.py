@@ -76,6 +76,12 @@ check(all("Content-Security-Policy" in read(p) for p in PAGES[:4]), "every page 
 check(not any(re.search(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)", read(p)) for p in PAGES), "no inline scripts")
 check(not any(re.search(r'\sstyle="', read(p)) for p in PAGES), "no inline style attributes")
 check("access_key" not in home, "form key is not in the page markup")
+# The Spotify player on the other side loads only when a visitor asks for it: no page has a
+# frame in its markup, and only that page's policy lets a frame in, from Spotify alone.
+check(not any("<iframe" in read(p) for p in PAGES), "no third-party frame is built into a page")
+frames = {p: re.findall(r"frame-src ([^;\"]*)", read(p)) for p in PAGES}
+check(all(v == (["https://open.spotify.com"] if p == "elsewhere/index.html" else []) for p, v in frames.items()),
+      f"only the other side may frame Spotify, and nothing else {[p for p, v in frames.items() if v] or ''}")
 
 # 6. Every skill chip has at least one place behind it, with jobs before side projects.
 skills = re.findall(r"<div( data-lead)?>\s*<dt>([^<]+)</dt>\s*<dd><ul>(.*?)</ul></dd>", home, re.S)
