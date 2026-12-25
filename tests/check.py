@@ -2,7 +2,7 @@
 """Checks to run before every push: python3 tests/check.py
 Static checks only, no browser needed. Exits 1 if anything fails.
 After changing a file in assets/, run it once with --stamp to update the version on its links."""
-import os, re, subprocess, sys
+import hashlib, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ["index.html", "elsewhere/index.html", "projects/index.html", "404.html", "music/index.html"]
@@ -92,17 +92,15 @@ check(len(skills) == home.count("<dt>", home.index('id="skills"'), home.index('c
       f"every skill lists where it was used, jobs first {empty + order or ''}")
 check(sum(bool(lead) for lead, _, _ in skills) == 8, "eight skills in the first row")
 
-# 7. Detail kept for interviews stays off the public pages.
-held = ["657", "about 120", "restatement"]
-found = [w for w in held if any(w in read(p) for p in PAGES)]
-check(not found, f"no interview-only detail on public pages {found or ''}")
-# Grant's resume rules give the growth in trained users as 7x, with no head count beside it.
+# 7. Employer facts stay general. Words that are not used on the site are kept here as hashes.
+held = {'24be8ee76308', 'a9aa8e7d8aae', '2b3e49070e75', 'a83f9620972b'}
+words = lambda p: re.findall(r"[a-z0-9]+", re.sub(r"<[^>]+>", " ", read(p)).lower())
+found = [p for p in PAGES if any(hashlib.sha256(w.encode()).hexdigest()[:12] in held for w in words(p))]
+counts = [p for p in PAGES if re.search(r"\b\d[\d,]*\+? (?:\w+ ){0,2}incidents", re.sub(r"<[^>]+>", " ", read(p)))]
+check(not found + counts, f"employer facts stay general {found + counts or ''}")
+# Growth in trained users is given as 7x, with no head count beside it.
 counted = [p for p in PAGES if re.search(r"7x[^<]{0,40}\b(?:to|of|from)\b[^<]{0,12}\d{2}", read(p))]
 check(not counted, f"trained-user growth is given as 7x with no head count {counted or ''}")
-# The same rules keep MarkLogic out of skills and tools lists.
-listed = [p for p in PAGES if "MarkLogic" in read(p)]
-check(not listed, f"MarkLogic is not listed as a skill or tool {listed or ''}")
-
 # 7b. Accessibility rules that can be read from the markup.
 skips, bare, named, tint = [], [], [], []
 for page in PAGES[:4]:
@@ -128,7 +126,6 @@ check(".board{grid-auto-flow:row" in css.split("@media print")[1], "every column
 
 # 8. Shared styles and scripts are linked with a version taken from their content, so a
 #    browser never pairs a new page with an old cached stylesheet. Run with --stamp to update.
-import hashlib
 ASSET = re.compile(r'((?:href|src)=")([^"?]*assets/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]*)?(")')
 stale = []
 for page in PAGES:

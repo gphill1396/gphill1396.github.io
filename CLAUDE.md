@@ -20,7 +20,7 @@ There is no build step. The HTML files are the source of truth, so edit them dir
 - **Contact details:** no email address, phone number or street address anywhere, including the resume PDF. People reach Grant through the contact form or LinkedIn. Location is "Dayton, Ohio area".
 - **Home page scope:** professional work only. Personal creative work stays on `elsewhere/` and is not added to the menu. The one exception Grant has cleared: the About bio may mention music in a plain sentence, with no band names, links or embeds.
 - **Claims:** numbers and wording must match the resume or something Grant has confirmed. Do not round up or infer results.
-- **Public detail:** about Grant's current employer and its client, exact incident counts and the causes of incidents stay off the site and the public resume. They are for interviews, and the full figures live in the Master Resume in Drive. Grant has cleared team size, the move from four clients to seven, and "largest clients" for public pages.
+- **Public detail:** this repository is public, so everything in it is too, this file and commit messages included. Keep facts about employers and clients general. If you are unsure whether something belongs here, leave it out and ask Grant.
 - **Copy:** plain and informational. Buttons use verbs. Error messages say what to do next. No slogans.
 - **Links:** outside links, project links and the resume open in a new tab with `rel="noopener"`. Jumps within the site stay in the same tab.
 - **Logo:** the header mark carries its own `fill`, `stroke` and width attributes on the `<svg>`, so both letters draw even if the stylesheet is stale or missing. The stylesheet only sets the colours.
