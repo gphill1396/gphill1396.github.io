@@ -3,7 +3,7 @@
 
 :root{
   --bg:#f5f5f8; --surface:#ffffff; --ink:#13212a; --muted:#566670; --line:#dcdbe4;
-  --accent:#5b3a94; --accent-soft:#e7e1f2; --tick:#b9b4cb; --field:#8a8799;
+  --accent:#5b3a94; --accent-soft:#e7e1f2; --tick:#b9b4cb; --mark:#8a8799; --field:#8a8799;
   --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -14,12 +14,12 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#111117; --surface:#191921; --ink:#e9e9f0; --muted:#a2a3b3; --line:#2d2d3a;
-    --accent:#b9a4f0; --accent-soft:#241d3a; --tick:#4b4760; --field:#77778c; --mark-glow:drop-shadow(0 0 3px rgba(185,164,240,.7)); --done-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4 4.8 9 10 3.4' fill='none' stroke='%23111117' stroke-width='2'/%3E%3C/svg%3E"); color-scheme:dark;
+    --accent:#b9a4f0; --accent-soft:#241d3a; --tick:#4b4760; --mark:#6a6585; --field:#77778c; --mark-glow:drop-shadow(0 0 3px rgba(185,164,240,.7)); --done-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4 4.8 9 10 3.4' fill='none' stroke='%23111117' stroke-width='2'/%3E%3C/svg%3E"); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#111117; --surface:#191921; --ink:#e9e9f0; --muted:#a2a3b3; --line:#2d2d3a;
-  --accent:#b9a4f0; --accent-soft:#241d3a; --tick:#4b4760; --field:#77778c; --mark-glow:drop-shadow(0 0 3px rgba(185,164,240,.7)); --done-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4 4.8 9 10 3.4' fill='none' stroke='%23111117' stroke-width='2'/%3E%3C/svg%3E"); color-scheme:dark;
+  --accent:#b9a4f0; --accent-soft:#241d3a; --tick:#4b4760; --mark:#6a6585; --field:#77778c; --mark-glow:drop-shadow(0 0 3px rgba(185,164,240,.7)); --done-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4 4.8 9 10 3.4' fill='none' stroke='%23111117' stroke-width='2'/%3E%3C/svg%3E"); color-scheme:dark;
 }
 
 /* ---------- base ---------- */
@@ -114,7 +114,7 @@ main:focus{outline:0}
 /* sprint strip: one mark per sprint */
 .sprints{margin-top:60px;scroll-margin-top:84px}
 .strip{display:grid;grid-template-columns:repeat(134,1fr);gap:3px 2px;cursor:pointer}
-.strip i{height:18px;border-radius:1px;background:var(--tick);transition:background-color .2s,opacity .2s}
+.strip i{height:18px;border-radius:1px;background:var(--mark);transition:background-color .2s,opacity .2s}
 .strip i.b{background:var(--accent)}
 .strip[data-on="a"] i.a{background:var(--ink)}
 .strip[data-on="a"] i.b,.strip[data-on="b"] i.a{opacity:.35}
@@ -124,7 +124,7 @@ main:focus{outline:0}
 @keyframes pulse{50%{opacity:.3}}
 .sprints figcaption{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px}
 .sprints figcaption a{color:var(--muted);text-decoration:none}
-.sprints figcaption a::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:1px;background:var(--tick)}
+.sprints figcaption a::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:1px;background:var(--mark)}
 .sprints figcaption a.kb::before{background:var(--accent)}
 .sprints figcaption a:hover,.sprints figcaption a.on{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent)}
 @media (max-width:1167px){.strip{grid-template-columns:repeat(67,1fr)}}
@@ -429,6 +429,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 2
   .board{grid-auto-flow:row;grid-template-columns:1fr;margin:0;padding:0;overflow:visible}
   .tk.pull .btn{display:none}
   .skill-src{display:block!important}
+  /* With scripts off the list is still closed when it prints, so show its contents where the browser allows it. */
+  .skill-src::details-content{content-visibility:visible}
   .skill-src summary,.skill-src dd,.skill-bar,.skill-set,.skill-panel{display:none!important}
   .skill-src dl{display:flex;flex-wrap:wrap;gap:2px 16px}
   .skill-src dt{font-weight:400}
