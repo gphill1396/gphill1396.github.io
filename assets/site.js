@@ -61,6 +61,8 @@
     });
     list.parentNode.insertBefore(bar, list);
     list.classList.add('is-tabs');
+    /* Its items are tab panels now, so it no longer reads as a list. */
+    list.setAttribute('role', 'none');
     pick(0, false);
     /* The switcher is sticky, so its own position is no use as a target from further down the page.
        Aim at the top of the panel list instead, leaving room for whatever is pinned above it. */
@@ -269,6 +271,15 @@
     /* Opens on career work. Without scripts, and in print, every card shows. */
     show('career');
     window.addEventListener('beforeprint', function () { show('all'); });
+  });
+
+  /* The board is a keyboard stop only while it scrolls sideways. */
+  $$('.board').forEach(function (board) {
+    var fit = function () {
+      if (board.scrollWidth > board.clientWidth + 1) board.tabIndex = 0; else board.removeAttribute('tabindex');
+    };
+    fit();
+    window.addEventListener('resize', fit);
   });
 
   /* Sprint strip: marks fill in one by one, and each era points at its case study. */

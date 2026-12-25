@@ -96,6 +96,29 @@ check(not counted, f"trained-user growth is given as 7x with no head count {coun
 listed = [p for p in PAGES if "MarkLogic" in read(p)]
 check(not listed, f"MarkLogic is not listed as a skill or tool {listed or ''}")
 
+# 7b. Accessibility rules that can be read from the markup.
+skips, bare, named, tint = [], [], [], []
+for page in PAGES[:4]:
+    html = read(page)
+    last = 0
+    for lvl in map(int, re.findall(r"<h([1-6])\b", html)):
+        if last and lvl > last + 1:
+            skips.append(f"{page}: h{last} to h{lvl}")
+        last = lvl
+    # A link with a line to itself (set off by <br>) needs the taller target that .solo gives it.
+    bare += [f"{page}: {m[:60]}" for m in re.findall(r"<br>\s*(<a\b[^>]*>)", html) + re.findall(r"(<a\b[^>]*>)(?:(?!</a>).)*</a>\s*<br>", html) if 'class="solo"' not in m]
+    # A label on a plain div or span is ignored by screen readers unless the element has a role.
+    named += [f"{page}: {m[:60]}" for m in re.findall(r"<(?:div|span)\b[^>]*aria-label=[^>]*>", html) if "role=" not in m]
+check(not skips, f"no heading level is skipped {skips or ''}")
+check(not bare, f"links on their own line have the taller target {bare or ''}")
+check(not named, f"labelled divs and spans have a role {named or ''}")
+other = read("elsewhere/index.html")
+side_bg = re.search(r"--bg:(#[0-9a-f]{6})", read("assets/otherside.css")).group(1)
+check(re.findall(r'<meta name="theme-color" content="([^"]+)"', other) == [side_bg], "the other side's browser colour matches its background")
+css = read("assets/site.css")
+check(bool(re.search(r"\n\.sprints\{[^}]*scroll-margin-top", css)), "the sprint strip lands below the pinned header")
+check(".board{grid-auto-flow:row" in css.split("@media print")[1], "every column of the board prints")
+
 # 8. Shared styles and scripts are linked with a version taken from their content, so a
 #    browser never pairs a new page with an old cached stylesheet. Run with --stamp to update.
 import hashlib
