@@ -95,6 +95,12 @@ check(sum(bool(lead) for lead, _, _ in skills) == 8, "eight skills in the first 
 held = ["657", "about 120", "restatement"]
 found = [w for w in held if any(w in read(p) for p in PAGES)]
 check(not found, f"no interview-only detail on public pages {found or ''}")
+# Grant's resume rules give the growth in trained users as 7x, with no head count beside it.
+counted = [p for p in PAGES if re.search(r"7x[^<]{0,40}\b(?:to|of|from)\b[^<]{0,12}\d{2}", read(p))]
+check(not counted, f"trained-user growth is given as 7x with no head count {counted or ''}")
+# The same rules keep MarkLogic out of skills and tools lists.
+listed = [p for p in PAGES if "MarkLogic" in read(p)]
+check(not listed, f"MarkLogic is not listed as a skill or tool {listed or ''}")
 
 # 8. Shared styles and scripts are linked with a version taken from their content, so a
 #    browser never pairs a new page with an old cached stylesheet. Run with --stamp to update.
