@@ -245,21 +245,6 @@ section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
 .seg button{padding:5px 14px;border:0;border-radius:999px;background:none;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
-/* before and after: both sides show at once. Each value names its side for screen readers. */
-.ba-head,.ba dl > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:4px 24px}
-.ba-head{padding-bottom:8px;font:500 13px/1.4 var(--mono);color:var(--muted)}
-.ba-head span:first-child{grid-column:2}
-.ba dl > div{align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
-.ba dl > div:last-child{padding-bottom:0}
-.ba dt,.ba .was{font-size:15px;color:var(--muted)}
-.ba .now{font-weight:600;font-size:15.5px}
-@media (max-width:600px){
-  .ba-head,.ba dl > div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px}
-  .ba-head span:first-child{grid-column:1}
-  .ba dt{grid-column:1 / span 2;font-size:14px}
-  .ba .was{color:var(--ink)}
-}
-
 /* tabs: a list of panels becomes a tab set. .dots is the numbered-step look. */
 .tabs{margin:0;padding:0;list-style:none}
 .dots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative;margin-bottom:20px}
