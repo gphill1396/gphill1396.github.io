@@ -231,17 +231,6 @@
     edges();
   })();
 
-  /* Before and after switch on the Valeris figure. */
-  $$('.ba').forEach(function (fig) {
-    var btns = $$('.seg button', fig);
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        fig.dataset.state = b.dataset.set;
-        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      });
-    });
-  });
-
   /* Menu: mark the section currently on screen. */
   if ('IntersectionObserver' in window) {
     var links = {};
