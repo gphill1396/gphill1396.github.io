@@ -8,18 +8,17 @@
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.2,.7,.2,1);
-  --done-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4 4.8 9 10 3.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#111117; --surface:#191921; --ink:#e9e9f0; --muted:#a2a3b3; --line:#2d2d3a;
-    --accent:#b9a4f0; --accent-soft:#241d3a; --tick:#4b4760; --mark:#6a6585; --field:#77778c; --mark-glow:drop-shadow(0 0 3px rgba(185,164,240,.7)); --done-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4 4.8 9 10 3.4' fill='none' stroke='%23111117' stroke-width='2'/%3E%3C/svg%3E"); color-scheme:dark;
+    --accent:#b9a4f0; --accent-soft:#241d3a; --tick:#4b4760; --mark:#6a6585; --field:#77778c; --mark-glow:drop-shadow(0 0 3px rgba(185,164,240,.7)); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#111117; --surface:#191921; --ink:#e9e9f0; --muted:#a2a3b3; --line:#2d2d3a;
-  --accent:#b9a4f0; --accent-soft:#241d3a; --tick:#4b4760; --mark:#6a6585; --field:#77778c; --mark-glow:drop-shadow(0 0 3px rgba(185,164,240,.7)); --done-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4 4.8 9 10 3.4' fill='none' stroke='%23111117' stroke-width='2'/%3E%3C/svg%3E"); color-scheme:dark;
+  --accent:#b9a4f0; --accent-soft:#241d3a; --tick:#4b4760; --mark:#6a6585; --field:#77778c; --mark-glow:drop-shadow(0 0 3px rgba(185,164,240,.7)); color-scheme:dark;
 }
 
 /* ---------- base ---------- */
@@ -217,7 +216,7 @@ section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
 .facts a,.tk a{text-decoration-color:var(--accent)}
 .facts a{color:inherit}
 .case-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:32px}
-.case-cols h4,.side h3,.label{margin:0 0 10px;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.case-cols h4,.side h3{margin:0 0 10px;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .case-cols ul{display:grid;gap:12px;margin:0;padding-left:18px;list-style:disc}
 .case-cols ul,.case-cols p{font-size:16px;line-height:1.6}
 .next{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-weight:600}
@@ -351,16 +350,6 @@ section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
 .links a:hover{text-decoration:underline}
 @media (max-width:820px){.contact{grid-template-columns:1fr;gap:32px}}
 
-/* definition of done: fills itself in as the visitor reads */
-.dod{display:none;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}
-.js .dod{display:block}
-.dod ul{display:grid;gap:8px;margin:0;padding:0;list-style:none;color:var(--muted)}
-.dod li{display:flex;align-items:center;gap:10px}
-.dod li::before{content:"";flex:none;width:18px;height:18px;border:2px solid var(--line);border-radius:4px;background:var(--bg) center/12px no-repeat;transition:background-color .3s,border-color .3s,transform .3s var(--ease)}
-.dod li.done{color:var(--ink)}
-.dod li.done::before{border-color:var(--accent);background-color:var(--accent);background-image:var(--done-mark);transform:scale(1.08)}
-.dod .verdict{margin-top:12px;font-weight:600;color:var(--accent)}
-
 /* ---------- footer ---------- */
 footer{padding:24px 0 40px;background:var(--surface)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
@@ -400,7 +389,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 2
 /* ---------- print ---------- */
 @media print{
   :root{--bg:#fff;--surface:#fff;--ink:#000;--muted:#333;--line:#bbb;--accent:#3d2470;--accent-soft:#eee}
-  .top,.cta,.seg,.dod,.form,.theme,.skip,.sprints,.tablist,.next,.jump{display:none!important}
+  .top,.cta,.seg,.form,.theme,.skip,.sprints,.tablist,.next,.jump{display:none!important}
   section{padding:28px 0}
   .how > div,.tk,.fig{break-inside:avoid}
   .tabs > li[hidden]{display:block!important}

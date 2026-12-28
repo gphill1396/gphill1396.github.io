@@ -296,34 +296,6 @@
     });
   }
 
-  /* Definition of done: a checklist that ticks itself as the visitor goes. */
-  var dod = $('.dod');
-  if (dod) {
-    var verdict = $('.verdict', dod);
-    var tick = function (name) {
-      var li = $('[data-done="' + name + '"]', dod);
-      if (!li || li.classList.contains('done')) return;
-      li.classList.add('done');
-      $('.sr', li).textContent = 'Done: ';
-      if (!$('li:not(.done)', dod)) verdict.hidden = false;
-    };
-    if ('IntersectionObserver' in window) {
-      var seen = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { tick(en.target.dataset.marks); seen.unobserve(en.target); }
-        });
-      }, { threshold: 0.2 });
-      $$('[data-marks]').forEach(function (el) { seen.observe(el); });
-    }
-    doc.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a') : null;
-      if (!a) return;
-      if (/Resume\.pdf$/.test(a.getAttribute('href') || '')) tick('resume');
-      if (/linkedin\.com/.test(a.href)) tick('hello');
-    });
-    doc.addEventListener('contact:sent', function () { tick('hello'); });
-  }
-
   /* Contact form: send in place, say what happened. Quiet checks keep form-filling bots out. */
   var form = $('#contact-form');
   if (form && window.fetch) {
@@ -355,7 +327,6 @@
         .then(function (ok) {
           if (!ok) throw new Error('not sent');
           thanks();
-          doc.dispatchEvent(new Event('contact:sent'));
         })
         .catch(function () {
           say('That did not send. Check your connection and try again, or message me on LinkedIn.');
