@@ -84,6 +84,15 @@ frames = {p: re.findall(r"frame-src ([^;\"]*)", read(p)) for p in PAGES}
 check(all(v == (["https://open.spotify.com"] if p == "elsewhere/index.html" else []) for p, v in frames.items()),
       f"only the other side may frame Spotify, and nothing else {[p for p, v in frames.items() if v] or ''}")
 
+# 5b. Visits are counted with GoatCounter's own script (count.v5.js, unchanged), served from this site.
+#     The three real pages use it, and their policy lets it report to that one address and nowhere else.
+counters = {p: re.findall(r'<script data-goatcounter="(https://[a-z0-9-]+\.goatcounter\.com/count)" src="[./]*assets/count\.js[^"]*" defer>', read(p)) for p in PAGES}
+allowed = {p: re.findall(r"https://[^\s;\"]*goatcounter[^\s;\"]*", "".join(re.findall(r'Content-Security-Policy" content="([^"]*)"', read(p)))) for p in PAGES}
+check(all(len(counters[p]) == (p in PAGES[:3]) and counters[p] == allowed[p] for p in PAGES) and len({u for v in counters.values() for u in v}) == 1,
+      "the visit counter is on the three real pages and matches their policy")
+check(hashlib.sha256(read("assets/count.js").encode()).hexdigest()[:16] == "9e4391f5c18cb24d", "the visit counter script is the published version")
+check(not any(re.search(r"no (?:analytics|tracking)", read(p), re.I) for p in PAGES), "no page says that visits are not counted")
+
 # 6. Every skill chip has at least one place behind it, with jobs before side projects.
 skills = re.findall(r"<div( data-lead)?>\s*<dt>([^<]+)</dt>\s*<dd><ul>(.*?)</ul></dd>", home, re.S)
 empty = [name for _, name, uses in skills if "<li" not in uses]
